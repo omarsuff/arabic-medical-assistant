@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wafa Health Group · Medical Assistant</title>
+<style>
+  :root {
+    --bg: #f4f7f8; --panel: #ffffff; --ink: #1d2b33; --muted: #6b7c86; --line: #e1e8eb;
+    --brand: #0f7c78; --brand-ink: #ffffff; --user: #e5f3f2; --card: #f8fbfb; --warn: #b4441c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, "Segoe UI", Tahoma, sans-serif; background: var(--bg); color: var(--ink); }
+  .app { max-width: 860px; margin: 0 auto; height: 100vh; display: flex; flex-direction: column; }
+  header { padding: 14px 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); background: var(--panel); }
+  header .logo { width: 38px; height: 38px; border-radius: 10px; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 700; }
+  header h1 { font-size: 16px; margin: 0; }
+  header p { margin: 0; color: var(--muted); font-size: 13px; }
+  header .spacer { flex: 1; }
+  button { font: inherit; cursor: pointer; }
+  .ghost { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 6px 12px; color: var(--ink); }
+  label.toggle { font-size: 13px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+  #log { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .msg { max-width: 80%; padding: 10px 14px; border-radius: 14px; white-space: pre-wrap; unicode-bidi: plaintext; }
+  .user { align-self: flex-end; background: var(--user); border-bottom-right-radius: 4px; }
+  .bot { align-self: flex-start; background: var(--panel); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+  .meta { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .tag { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 99px; background: var(--user); color: var(--brand); margin-inline-end: 6px; font-weight: 600; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 8px; }
+  .card h3 { margin: 0 0 4px; font-size: 15px; }
+  .card .row { color: var(--muted); font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .chip { border: 1px solid var(--line); background: var(--panel); border-radius: 99px; padding: 3px 10px; font-size: 13px; }
+  .primary { background: var(--brand); color: var(--brand-ink); border: 0; border-radius: 8px; padding: 7px 14px; }
+  pre.json { display: none; background: #0f1b20; color: #cfe8e6; padding: 10px; border-radius: 8px; font-size: 12px; overflow-x: auto; margin: 8px 0 0; white-space: pre; direction: ltr; text-align: left; }
+  body.show-json pre.json { display: block; }
+  .suggestions { padding: 0 20px 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+  form { display: flex; gap: 8px; padding: 12px 20px 18px; border-top: 1px solid var(--line); background: var(--panel); }
+  #input { flex: 1; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: inherit; unicode-bidi: plaintext; }
+  #mic { width: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); font-size: 18px; }
+  #mic.recording { background: var(--warn); color: #fff; border-color: var(--warn); }
+  .typing { color: var(--muted); font-style: italic; }
+  .error { color: var(--warn); }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo">W</div>
+    <div>
+      <h1>Wafa Health Group · Medical Assistant</h1>
+      <p>مساعد مجموعة وفاء الصحية: Arabic &amp; English · text or voice</p>
+    </div>
+    <div class="spacer"></div>
+    <label class="toggle"><input type="checkbox" id="jsonToggle"> Show JSON</label>
+    <button class="ghost" id="newChat" type="button">New chat</button>
+  </header>
+
+  <div id="log"></div>
+
+  <div class="suggestions" id="suggestions">
+    <button class="chip">I've had a severe headache and fever for two days</button>
+    <button class="chip">عندي ألم في الصدر وضيق في التنفس</button>
+    <button class="chip">Who are the cardiologists at the Mansoura branch?</button>
+    <button class="chip">ما هي التخصصات المتاحة في فرع الإسكندرية؟</button>
+  </div>
+
+  <form id="form">
+    <button id="mic" type="button" title="Record voice (Arabic or English)">🎤</button>
+    <input id="input" autocomplete="off" placeholder="Describe your symptoms or ask to book… / اكتب الأعراض أو اطلب حجز موعد" dir="auto">
+    <button class="primary" type="submit">Send</button>
+  </form>
+</div>
+
+<script>
+const log = document.getElementById("log");
+const input = document.getElementById("input");
+let sessionId = localStorage.getItem("wafa_session") || null;
+
+document.getElementById("jsonToggle").addEventListener("change", e =>
+  document.body.classList.toggle("show-json", e.target.checked));
+
+document.getElementById("newChat").addEventListener("click", async () => {
+  if (sessionId) fetch(`/chat/${sessionId}`, { method: "DELETE" }).catch(() => {});
+  sessionId = null; localStorage.removeItem("wafa_session");
+  log.innerHTML = ""; greet();
+});
+
+document.querySelectorAll("#suggestions .chip").forEach(b =>
+  b.addEventListener("click", () => send(b.textContent)));
+
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const text = input.value.trim();
+  if (text) { input.value = ""; send(text); }
+});
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+function addUser(text, note) {
+  const m = el("div", "msg user", text);
+  m.dir = "auto";
+  if (note) m.appendChild(el("div", "meta", note));
+  log.appendChild(m); log.scrollTop = log.scrollHeight;
+}
+
+function addBot() {
+  const m = el("div", "msg bot");
+  m.dir = "auto";
+  log.appendChild(m); log.scrollTop = log.scrollHeight;
+  return m;
+}
+
+function greet() {
+  const m = addBot();
+  m.textContent = "Hello! I'm the Wafa Health Group assistant. Tell me how you feel, or ask about our doctors, branches and appointments.\n\nأهلاً بك! أنا مساعد مجموعة وفاء الصحية. أخبرني بما تشعر به، أو اسأل عن أطبائنا وفروعنا ومواعيدنا.";
+}
+
+function doctorCard(d) {
+  const c = el("div", "card");
+  c.appendChild(el("h3", "", d.name || d.doctor_name));
+  c.appendChild(el("div", "row", [d.name_ar, d.specialty, d.branch].filter(Boolean).join(" · ")));
+  if (d.title) c.appendChild(el("div", "row", `${d.title} · ${d.years_experience} yrs`));
+  if (d.available_days) c.appendChild(el("div", "row", "Days: " + d.available_days.join(", ")));
+  const b = el("button", "chip", "Book / احجز");
+  b.style.marginTop = "6px";
+  b.addEventListener("click", () => send(`Book with ${d.name} (${d.specialty}) at the ${d.branch} branch`));
+  c.appendChild(b);
+  return c;
+}
+
+function renderResponse(box, data) {
+  box.innerHTML = "";
+  if (data.type === "answer") {
+    box.appendChild(el("div", "", data.answer));
+    const meta = el("div", "meta");
+    if (data.suggested_specialty) {
+      const t = el("span", "tag", "Suggested: " + data.suggested_specialty); meta.appendChild(t);
+    }
+    if (data.sources && data.sources.length) meta.appendChild(document.createTextNode("Sources: " + data.sources.map(s => s.title).join(", ")));
+    if (meta.childNodes.length) box.appendChild(meta);
+  } else if (data.type === "action") {
+    box.appendChild(el("span", "tag", data.action));
+    if (data.action === "book_appointment") {
+      const c = el("div", "card");
+      c.appendChild(el("h3", "", "Booking ready ✓ / الحجز جاهز"));
+      [["Doctor", `${data.doctor_name} (${data.doctor_name_ar})`], ["Specialty", data.specialty],
+       ["Hospital", data.hospital], ["Address", data.branch_address],
+       ["Available days", (data.available_days || []).join(", ")],
+       ["IDs", `${data.doctor_id} · ${data.specialty_id} · ${data.branch_id} · ${data.hospital_id}`]]
+        .forEach(([k, v]) => c.appendChild(el("div", "row", `${k}: ${v}`)));
+      if (data.preferred_day) c.appendChild(el("div", "row", `Preferred day: ${data.preferred_day} ${data.preferred_day_available ? "✓ available" : "✗ not available"}`));
+      box.appendChild(c);
+    } else if (data.action === "list_doctors") {
+      const title = [data.specialty, data.branch].filter(Boolean).join(" · ") || data.query || "Doctors";
+      box.appendChild(el("div", "", `${title}: ${data.count} doctor(s)`));
+      const g = el("div", "grid");
+      (data.doctors || []).forEach(d => g.appendChild(doctorCard(d)));
+      box.appendChild(g);
+    } else if (data.action === "doctor_info") {
+      box.appendChild(doctorCard(data.doctor));
+    } else if (data.action === "list_specializations") {
+      box.appendChild(el("div", "", `Specializations: ${data.hospital}`));
+      const chips = el("div", "chips");
+      (data.specializations_detail || []).forEach(s => {
+        const b = el("button", "chip", `${s.name} · ${s.name_ar}`);
+        b.addEventListener("click", () => send(`Show me the ${s.name} doctors${data.branch ? " at the " + data.branch + " branch" : ""}`));
+        chips.appendChild(b);
+      });
+      box.appendChild(chips);
+    } else if (data.action === "list_branches") {
+      box.appendChild(el("div", "", `Branches${data.specialty ? " offering " + data.specialty : ""}`));
+      const g = el("div", "grid");
+      (data.branches || []).forEach(b => {
+        const c = el("div", "card");
+        c.appendChild(el("h3", "", b.name));
+        c.appendChild(el("div", "row", b.name_ar));
+        c.appendChild(el("div", "row", b.address));
+        g.appendChild(c);
+      });
+      box.appendChild(g);
+    }
+  }
+  const pre = el("pre", "json", JSON.stringify(data, null, 2));
+  box.appendChild(pre);
+  log.scrollTop = log.scrollHeight;
+}
+
+async function send(text, note) {
+  addUser(text, note);
+  const box = addBot();
+  box.appendChild(el("span", "typing", "…"));
+  try {
+    const r = await fetch("/chat", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: text, session_id: sessionId }),
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error(typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail));
+    sessionId = data.session_id; localStorage.setItem("wafa_session", sessionId);
+    const { session_id, ...payload } = data;
+    renderResponse(box, payload);
+  } catch (err) {
+    box.innerHTML = ""; box.appendChild(el("div", "error", "Error: " + err.message));
+  }
+}
+
+// ---------- voice ----------
+const mic = document.getElementById("mic");
+let recorder = null, chunks = [];
+
+mic.addEventListener("click", async () => {
+  if (recorder && recorder.state === "recording") { recorder.stop(); return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    chunks = [];
+    recorder = new MediaRecorder(stream);
+    recorder.ondataavailable = e => chunks.push(e.data);
+    recorder.onstop = async () => {
+      stream.getTracks().forEach(t => t.stop());
+      mic.classList.remove("recording"); mic.textContent = "🎤";
+      const blob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
+      const ext = (recorder.mimeType || "").includes("ogg") ? "ogg" : (recorder.mimeType || "").includes("mp4") ? "m4a" : "webm";
+      const form = new FormData(); form.append("file", blob, `recording.${ext}`);
+      const status = addBot(); status.appendChild(el("span", "typing", "Transcribing… / جارٍ تحويل الصوت إلى نص…"));
+      try {
+        const r = await fetch("/transcribe", { method: "POST", body: form });
+        const data = await r.json();
+        status.remove();
+        if (!r.ok) throw new Error(typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail));
+        if (!data.transcribed_text) throw new Error("No speech detected.");
+        send(data.transcribed_text, "🎤 transcribed from voice");
+      } catch (err) {
+        status.remove(); const b = addBot(); b.appendChild(el("div", "error", "Voice error: " + err.message));
+      }
+    };
+    recorder.start();
+    mic.classList.add("recording"); mic.textContent = "■";
+  } catch (err) {
+    const b = addBot(); b.appendChild(el("div", "error", "Microphone unavailable: " + err.message));
+  }
+});
+
+greet();
+</script>
+</body>
+</html>

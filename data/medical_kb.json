@@ -1,0 +1,282 @@
+[
+  {
+    "id": "KB-001", "title_en": "Tension headache", "title_ar": "صداع التوتر", "specialization_id": "SPC-03",
+    "keywords_ar": "صداع، وجع راس، ضغط حول الراس، شد في الرقبة، توتر",
+    "symptoms": "Dull, band-like pressure around the forehead or back of the head, often with neck and shoulder tightness. Usually linked to stress, poor sleep, long screen time or skipped meals.",
+    "self_care": "Rest in a quiet room, drink water, apply a warm compress to the neck, take regular breaks from screens, and use over-the-counter paracetamol or ibuprofen as directed on the label.",
+    "see_doctor_if": "Headaches happen more than twice a week, painkillers are needed often, or the pattern changes.",
+    "emergency_signs": "Sudden 'worst ever' headache, headache after a head injury, confusion, weakness on one side, or difficulty speaking."
+  },
+  {
+    "id": "KB-002", "title_en": "Migraine", "title_ar": "الصداع النصفي (الشقيقة)", "specialization_id": "SPC-03",
+    "keywords_ar": "صداع نصفي، شقيقة، وجع في نص الراس، حساسية من الضوء، غثيان مع صداع",
+    "symptoms": "Throbbing pain, often on one side of the head, lasting 4-72 hours, with nausea and sensitivity to light and sound. Some people see flashing lights (aura) beforehand.",
+    "self_care": "Lie down in a dark, quiet room, drink fluids, use a cold compress on the forehead, and take a painkiller early in the attack. Keep a diary of triggers such as lack of sleep, certain foods or stress.",
+    "see_doctor_if": "Attacks are frequent, disabling, or not relieved by usual painkillers. A neurologist can prescribe preventive treatment.",
+    "emergency_signs": "Aura lasting more than an hour, weakness or numbness, or a headache that is different from usual migraines."
+  },
+  {
+    "id": "KB-003", "title_en": "Headache with fever", "title_ar": "صداع مع حمى", "specialization_id": "SPC-01",
+    "keywords_ar": "صداع وسخونية، حرارة وصداع، حمى، سخونة",
+    "symptoms": "Headache together with fever is most often caused by a viral infection such as flu, but persistent fever and headache for more than 24-48 hours can indicate an infection that needs medical examination.",
+    "self_care": "Rest, drink plenty of fluids, avoid bright light, and use paracetamol to lower the fever. Monitor the temperature every few hours.",
+    "see_doctor_if": "Fever above 38.5 °C lasts more than two days, or symptoms worsen. Start with Internal Medicine; a neurologist may be involved if the headache is severe.",
+    "emergency_signs": "Stiff neck, a purple rash that does not fade when pressed, confusion, drowsiness, or seizures. These need emergency care immediately."
+  },
+  {
+    "id": "KB-004", "title_en": "Common cold and flu", "title_ar": "نزلات البرد والإنفلونزا", "specialization_id": "SPC-01",
+    "keywords_ar": "برد، دور برد، انفلونزا، رشح، زكام، سخونية، تكسير في الجسم",
+    "symptoms": "Runny or blocked nose, sneezing, sore throat, cough, mild fever and body aches. Flu usually comes on faster with higher fever and stronger aches.",
+    "self_care": "Rest, warm fluids, honey with warm water for the throat (not for babies under 1 year), saline nose drops and paracetamol for fever. Antibiotics do not help viral colds.",
+    "see_doctor_if": "Symptoms last more than 10 days, fever is high or returns, or you have a chronic illness such as diabetes, asthma or heart disease.",
+    "emergency_signs": "Difficulty breathing, chest pain, bluish lips, or severe weakness."
+  },
+  {
+    "id": "KB-005", "title_en": "Sore throat and tonsillitis", "title_ar": "التهاب الحلق واللوزتين", "specialization_id": "SPC-07",
+    "keywords_ar": "التهاب الزور، وجع في الزور، اللوز، صعوبة في البلع، كحة",
+    "symptoms": "Pain when swallowing, red throat, swollen tonsils sometimes with white spots, and fever. Most cases are viral; some are bacterial (strep throat).",
+    "self_care": "Warm salt-water gargles, warm drinks, throat lozenges and paracetamol. Rest your voice.",
+    "see_doctor_if": "Pain lasts more than a week, there are white patches with high fever, or tonsillitis keeps coming back. An ENT doctor can test for strep and decide on antibiotics.",
+    "emergency_signs": "Inability to swallow saliva, drooling, difficulty breathing, or a muffled voice with one-sided swelling."
+  },
+  {
+    "id": "KB-006", "title_en": "Sinusitis", "title_ar": "التهاب الجيوب الأنفية", "specialization_id": "SPC-07",
+    "keywords_ar": "جيوب انفية، انسداد الانف، وجع في الوش، صداع في الجبهة، افرازات",
+    "symptoms": "Blocked nose, thick nasal discharge, pain or pressure around the eyes, cheeks or forehead that gets worse when bending forward, and reduced sense of smell.",
+    "self_care": "Saline nasal rinses, steam inhalation, warm compresses on the face and staying hydrated. Decongestant sprays should not be used for more than 3 days.",
+    "see_doctor_if": "Symptoms last more than 10 days, improve then worsen again, or happen several times a year.",
+    "emergency_signs": "Swelling or redness around the eye, double vision, severe headache or stiff neck."
+  },
+  {
+    "id": "KB-007", "title_en": "Ear pain and ear infection", "title_ar": "ألم والتهاب الأذن", "specialization_id": "SPC-07",
+    "keywords_ar": "وجع في الودن، التهاب الاذن، صديد من الاذن، ضعف السمع، طنين",
+    "symptoms": "Ear pain, a feeling of fullness, reduced hearing, sometimes fever or discharge. Common after colds and in children.",
+    "self_care": "Warm compress over the ear and painkillers. Do not insert cotton buds or drops if there is discharge or a possible perforated eardrum.",
+    "see_doctor_if": "Pain lasts more than 2-3 days, there is discharge, or hearing does not return to normal.",
+    "emergency_signs": "Swelling behind the ear, facial weakness, severe dizziness or high fever."
+  },
+  {
+    "id": "KB-008", "title_en": "Chest pain", "title_ar": "ألم الصدر", "specialization_id": "SPC-02",
+    "keywords_ar": "وجع في الصدر، الم في الصدر، ضيق في الصدر، تقل على القلب، ضيق نفس",
+    "symptoms": "Chest pain has many causes: heart problems, muscle strain, acid reflux, anxiety or lung conditions. Pressure-like pain, especially with exertion, needs heart evaluation.",
+    "self_care": "Stop any activity and rest. Mild pain clearly linked to a pulled muscle or to eating may settle, but chest pain should never be ignored.",
+    "see_doctor_if": "Chest discomfort comes with exercise, keeps returning, or you have risk factors (smoking, diabetes, high blood pressure, family history). A cardiologist can do an ECG and further tests.",
+    "emergency_signs": "Chest pain with shortness of breath, sweating, nausea, or pain spreading to the arm, jaw or back is a possible heart attack: call an ambulance (123 in Egypt) or go to the nearest emergency department immediately."
+  },
+  {
+    "id": "KB-009", "title_en": "Palpitations", "title_ar": "خفقان القلب", "specialization_id": "SPC-02",
+    "keywords_ar": "قلبي بيدق بسرعة، خفقان، ضربات القلب سريعة، رفرفة في القلب",
+    "symptoms": "A feeling of a racing, pounding, fluttering or skipped heartbeat. Often triggered by caffeine, stress, dehydration or lack of sleep, but sometimes caused by heart rhythm problems or thyroid disease.",
+    "self_care": "Reduce coffee, tea and energy drinks, stay hydrated, sleep well and practice slow breathing.",
+    "see_doctor_if": "Palpitations are frequent, last a long time, or come with dizziness. A cardiologist may request an ECG or a 24-hour Holter monitor.",
+    "emergency_signs": "Palpitations with fainting, chest pain or shortness of breath."
+  },
+  {
+    "id": "KB-010", "title_en": "High blood pressure", "title_ar": "ارتفاع ضغط الدم", "specialization_id": "SPC-02",
+    "keywords_ar": "ضغط عالي، ارتفاع الضغط، صداع في مؤخرة الراس، دوخة",
+    "symptoms": "Often has no symptoms. Very high readings may cause headache at the back of the head, dizziness or blurred vision. Diagnosed when readings are repeatedly 140/90 or higher.",
+    "self_care": "Reduce salt, maintain a healthy weight, walk 30 minutes most days, stop smoking, and measure blood pressure at home at the same time each day.",
+    "see_doctor_if": "Home readings are repeatedly above 140/90, or you are on treatment and readings are not controlled.",
+    "emergency_signs": "Reading of 180/120 or higher with chest pain, severe headache, confusion or weakness."
+  },
+  {
+    "id": "KB-011", "title_en": "Dizziness and vertigo", "title_ar": "الدوخة والدوار", "specialization_id": "SPC-03",
+    "keywords_ar": "دوخة، دوار، الدنيا بتلف، عدم اتزان، زغللة",
+    "symptoms": "Light-headedness or a spinning sensation. Common causes include dehydration, low blood pressure on standing, inner-ear problems (BPPV) and low blood sugar.",
+    "self_care": "Sit or lie down when dizzy, stand up slowly, drink enough water and eat regular meals.",
+    "see_doctor_if": "Dizziness keeps coming back or affects daily activity. Neurology or ENT can evaluate inner-ear and nerve causes.",
+    "emergency_signs": "Dizziness with slurred speech, facial drooping, arm weakness, double vision or a severe headache: possible stroke, seek emergency care."
+  },
+  {
+    "id": "KB-012", "title_en": "Numbness and tingling", "title_ar": "التنميل والخدر", "specialization_id": "SPC-03",
+    "keywords_ar": "تنميل، خدر، تنميل في الايد، تنميل في الرجل، كهربا في الاطراف",
+    "symptoms": "Pins-and-needles or reduced sensation in hands or feet. Can come from pressure on a nerve (e.g. carpal tunnel), vitamin B12 deficiency, diabetes or spinal problems.",
+    "self_care": "Change posture often, avoid leaning on elbows or crossing legs for long periods, and take breaks from repetitive hand movements.",
+    "see_doctor_if": "Numbness persists, spreads or comes with weakness. A neurologist may request nerve conduction tests and blood work.",
+    "emergency_signs": "Sudden numbness on one side of the body or face: possible stroke."
+  },
+  {
+    "id": "KB-013", "title_en": "Lower back pain", "title_ar": "ألم أسفل الظهر", "specialization_id": "SPC-04",
+    "keywords_ar": "وجع في ضهري، الم الظهر، عرق النسا، الم الفقرات، شد عضلي",
+    "symptoms": "Pain in the lower back, often after lifting, poor posture or long sitting. Pain travelling down the leg (sciatica) may indicate an irritated nerve.",
+    "self_care": "Stay gently active rather than in bed, apply heat, use ibuprofen or paracetamol, and practice light stretching. Use a supportive chair and lift with your knees.",
+    "see_doctor_if": "Pain lasts more than 2-3 weeks, travels down the leg, or keeps returning.",
+    "emergency_signs": "Loss of bladder or bowel control, numbness in the groin area, or progressive leg weakness."
+  },
+  {
+    "id": "KB-014", "title_en": "Knee and joint pain", "title_ar": "ألم الركبة والمفاصل", "specialization_id": "SPC-04",
+    "keywords_ar": "وجع في الركبة، الم المفاصل، خشونة، ورم في الركبة، تيبس المفاصل",
+    "symptoms": "Pain, stiffness or swelling in the knee or other joints. Causes include osteoarthritis (wear and tear), injury, overuse and inflammatory arthritis.",
+    "self_care": "Rest the joint, apply ice for 15-20 minutes after activity, keep a healthy weight and do low-impact exercise such as swimming or cycling.",
+    "see_doctor_if": "Pain persists more than two weeks, the joint swells, locks or gives way.",
+    "emergency_signs": "A hot, red, very swollen joint with fever, or inability to bear weight after an injury."
+  },
+  {
+    "id": "KB-015", "title_en": "Sprains and minor injuries", "title_ar": "الالتواء والإصابات البسيطة", "specialization_id": "SPC-04",
+    "keywords_ar": "التواء، رجلي اتلوت، كاحل، ملخ، كدمة، اصابة رياضية",
+    "symptoms": "Pain, swelling and bruising after twisting a joint, usually the ankle or wrist.",
+    "self_care": "Follow RICE: Rest, Ice (20 minutes every 2-3 hours), Compression with an elastic bandage, and Elevation above heart level for the first 48 hours.",
+    "see_doctor_if": "You cannot bear weight, swelling is severe, or pain does not improve within a few days; an X-ray may be needed to rule out a fracture.",
+    "emergency_signs": "Obvious deformity, bone visible through the skin, or numbness and coldness below the injury."
+  },
+  {
+    "id": "KB-016", "title_en": "Skin rash and eczema", "title_ar": "الطفح الجلدي والإكزيما", "specialization_id": "SPC-05",
+    "keywords_ar": "طفح جلدي، حكة، هرش، اكزيما، جلد ناشف، احمرار في الجلد، حساسية جلد",
+    "symptoms": "Itchy, red, dry or scaly patches of skin. Eczema often appears on the inner elbows, behind the knees and on the hands, and flares with soap, heat or stress.",
+    "self_care": "Use fragrance-free moisturizer twice daily, take lukewarm (not hot) showers, use mild soap, wear cotton clothes and avoid scratching.",
+    "see_doctor_if": "The rash spreads, is very itchy, keeps returning, or does not improve within a week of self-care.",
+    "emergency_signs": "Rash with swelling of the lips or face, difficulty breathing, or a rapidly spreading rash with fever."
+  },
+  {
+    "id": "KB-017", "title_en": "Acne", "title_ar": "حب الشباب", "specialization_id": "SPC-05",
+    "keywords_ar": "حبوب في الوش، حب شباب، بثور، رؤوس سوداء",
+    "symptoms": "Blackheads, whiteheads, red bumps and sometimes painful deeper lumps, mainly on the face, chest and back.",
+    "self_care": "Wash the face twice daily with a gentle cleanser, use non-comedogenic products, and avoid squeezing spots.",
+    "see_doctor_if": "Acne is painful, leaves scars, or affects your confidence. A dermatologist has effective prescription treatments.",
+    "emergency_signs": "None usually; seek care if a lesion becomes very red, hot and swollen."
+  },
+  {
+    "id": "KB-018", "title_en": "Hives and allergic skin reactions", "title_ar": "الأرتيكاريا والحساسية الجلدية", "specialization_id": "SPC-05",
+    "keywords_ar": "ارتكاريا، بقع حمرا بتاكل، حساسية، تورم الجلد",
+    "symptoms": "Raised, itchy welts that appear and fade within hours, often triggered by foods, medicines, insect bites or infections.",
+    "self_care": "Avoid the suspected trigger, take an over-the-counter antihistamine, and apply cool compresses.",
+    "see_doctor_if": "Hives last more than a few days or keep recurring.",
+    "emergency_signs": "Swelling of the lips, tongue or throat, wheezing or difficulty breathing (anaphylaxis): call emergency services immediately."
+  },
+  {
+    "id": "KB-019", "title_en": "Fever in children", "title_ar": "الحرارة عند الأطفال", "specialization_id": "SPC-06",
+    "keywords_ar": "ابني سخن، حرارة الطفل، سخونية عند الاطفال، بنتي عندها حرارة",
+    "symptoms": "A temperature of 38 °C or higher. Most fevers in children are caused by viral infections and settle in 2-3 days.",
+    "self_care": "Keep the child hydrated, dress them lightly, and give children's paracetamol or ibuprofen at the dose for their weight. Never give aspirin to children.",
+    "see_doctor_if": "Fever lasts more than 3 days, the child is under 3 months old with any fever, or they are unusually sleepy or not drinking.",
+    "emergency_signs": "Fits (seizures), a rash that does not fade when pressed, difficulty breathing, or a child who is floppy or hard to wake."
+  },
+  {
+    "id": "KB-020", "title_en": "Red eye and conjunctivitis", "title_ar": "احمرار العين والتهاب الملتحمة", "specialization_id": "SPC-08",
+    "keywords_ar": "عيني حمرا، التهاب العين، رمد، افرازات من العين، حكة في العين",
+    "symptoms": "Red, itchy or gritty eyes with watery or sticky discharge. Can be viral, bacterial or allergic.",
+    "self_care": "Clean the eyelids with cooled boiled water, avoid touching or rubbing the eyes, do not wear contact lenses, and do not share towels.",
+    "see_doctor_if": "It does not improve in 3-5 days, or you wear contact lenses.",
+    "emergency_signs": "Severe eye pain, reduced vision, sensitivity to light or an eye injury."
+  },
+  {
+    "id": "KB-021", "title_en": "Eye strain and blurred vision", "title_ar": "إجهاد العين وزغللة النظر", "specialization_id": "SPC-08",
+    "keywords_ar": "زغللة، نظري ضعف، اجهاد العين، الشاشة تعبت عيني، صداع من النظر",
+    "symptoms": "Tired, dry or burning eyes, blurred vision and headaches after reading or screen use. May indicate the need for glasses.",
+    "self_care": "Follow the 20-20-20 rule (every 20 minutes look 20 feet away for 20 seconds), use lubricating eye drops and adjust screen brightness.",
+    "see_doctor_if": "Blurred vision persists, or you have not had an eye exam in over two years.",
+    "emergency_signs": "Sudden loss of vision, flashes of light with new floaters, or a curtain over your vision."
+  },
+  {
+    "id": "KB-022", "title_en": "Stomach pain and indigestion", "title_ar": "ألم المعدة وعسر الهضم", "specialization_id": "SPC-09",
+    "keywords_ar": "وجع في بطني، مغص، الم المعدة، عسر هضم، انتفاخ، تقل في المعدة",
+    "symptoms": "Upper abdominal discomfort, bloating, early fullness or nausea, often after heavy, spicy or fatty meals.",
+    "self_care": "Eat smaller meals, avoid spicy and fatty foods, coffee and smoking, and don't lie down right after eating.",
+    "see_doctor_if": "Pain lasts more than two weeks, keeps returning, or comes with weight loss or loss of appetite.",
+    "emergency_signs": "Severe sudden abdominal pain, pain in the lower right abdomen with fever, vomiting blood, or black stools."
+  },
+  {
+    "id": "KB-023", "title_en": "Acid reflux and heartburn", "title_ar": "ارتجاع المريء والحموضة", "specialization_id": "SPC-09",
+    "keywords_ar": "حموضة، حرقان في المعدة، ارتجاع، حرقان في الصدر بعد الاكل",
+    "symptoms": "Burning sensation behind the breastbone, sour taste in the mouth, worse after meals or when lying down.",
+    "self_care": "Avoid large late meals, raise the head of the bed, reduce coffee, fizzy drinks, chocolate and spicy foods, and lose weight if overweight. Antacids can relieve occasional symptoms.",
+    "see_doctor_if": "Symptoms occur more than twice a week or there is difficulty swallowing.",
+    "emergency_signs": "Chest pain that may be heart-related, vomiting blood, or black stools."
+  },
+  {
+    "id": "KB-024", "title_en": "Diarrhea and gastroenteritis", "title_ar": "الإسهال والنزلة المعوية", "specialization_id": "SPC-09",
+    "keywords_ar": "اسهال، نزلة معوية، ترجيع، استفراغ، تسمم غذائي",
+    "symptoms": "Loose stools, stomach cramps, sometimes vomiting and fever, usually from a viral infection or contaminated food.",
+    "self_care": "Drink small, frequent sips of oral rehydration solution, eat light foods (rice, bananas, toast) and wash hands often.",
+    "see_doctor_if": "Diarrhea lasts more than 3 days, or there is high fever.",
+    "emergency_signs": "Signs of dehydration (very little urine, dizziness, dry mouth), blood in stool, or inability to keep fluids down."
+  },
+  {
+    "id": "KB-025", "title_en": "Constipation", "title_ar": "الإمساك", "specialization_id": "SPC-09",
+    "keywords_ar": "امساك، صعوبة في الاخراج، مش بدخل الحمام",
+    "symptoms": "Fewer than three bowel movements a week, hard stools or straining.",
+    "self_care": "Increase fiber (vegetables, fruit, whole grains), drink more water and stay physically active.",
+    "see_doctor_if": "Constipation lasts more than three weeks or there is a change in bowel habits after age 45.",
+    "emergency_signs": "Severe abdominal pain with vomiting and inability to pass gas, or blood in stool."
+  },
+  {
+    "id": "KB-026", "title_en": "Cough", "title_ar": "الكحة (السعال)", "specialization_id": "SPC-11",
+    "keywords_ar": "كحة، سعال، كحة ناشفة، كحة ببلغم، بلغم",
+    "symptoms": "Most coughs follow a cold and settle within three weeks. A long-lasting cough can be due to asthma, allergies, reflux, smoking or a chest infection.",
+    "self_care": "Warm drinks with honey, steam inhalation, avoid smoke and stay hydrated.",
+    "see_doctor_if": "Cough lasts more than three weeks, or comes with fever, weight loss or night sweats.",
+    "emergency_signs": "Coughing up blood, severe shortness of breath, or chest pain."
+  },
+  {
+    "id": "KB-027", "title_en": "Asthma and shortness of breath", "title_ar": "الربو وضيق التنفس", "specialization_id": "SPC-11",
+    "keywords_ar": "ضيق نفس، ربو، صفير في الصدر، نهجان، مش قادر اتنفس",
+    "symptoms": "Wheezing, chest tightness, shortness of breath and coughing, especially at night or with exercise, dust or cold air.",
+    "self_care": "Avoid known triggers (smoke, dust, strong smells), keep your reliever inhaler with you, and follow your asthma action plan.",
+    "see_doctor_if": "You use your reliever inhaler more than twice a week, or symptoms wake you at night.",
+    "emergency_signs": "Shortness of breath at rest, inability to speak in full sentences, bluish lips, or no relief from the inhaler: seek emergency care."
+  },
+  {
+    "id": "KB-028", "title_en": "Urinary tract infection", "title_ar": "التهاب المسالك البولية", "specialization_id": "SPC-12",
+    "keywords_ar": "حرقان في البول، حرقة البول، التهاب البول، كثرة التبول، مغص في المثانة",
+    "symptoms": "Burning when urinating, frequent urge to urinate, cloudy or strong-smelling urine and lower abdominal discomfort.",
+    "self_care": "Drink plenty of water and do not hold urine for long. Most UTIs need antibiotics prescribed after a urine test.",
+    "see_doctor_if": "You have UTI symptoms, especially if they recur. Urology or Internal Medicine can treat it.",
+    "emergency_signs": "Fever with back or side pain, vomiting, or blood in urine (possible kidney infection)."
+  },
+  {
+    "id": "KB-029", "title_en": "Kidney stones", "title_ar": "حصوات الكلى", "specialization_id": "SPC-12",
+    "keywords_ar": "حصوة، حصوات الكلى، مغص كلوي، وجع في الجنب، دم في البول",
+    "symptoms": "Severe, cramping pain in the side or back that may move to the lower abdomen or groin, sometimes with blood in the urine and nausea.",
+    "self_care": "Drink 2.5-3 liters of water daily to help prevent stones; reduce salt and very high-protein diets.",
+    "see_doctor_if": "You suspect a stone or have had stones before. A urologist will request imaging.",
+    "emergency_signs": "Unbearable pain, fever with chills, or inability to urinate."
+  },
+  {
+    "id": "KB-030", "title_en": "Diabetes symptoms and high blood sugar", "title_ar": "أعراض السكري وارتفاع السكر", "specialization_id": "SPC-13",
+    "keywords_ar": "سكر، السكري، عطش كتير، كثرة التبول، السكر عالي، تعب وارهاق",
+    "symptoms": "Excessive thirst, frequent urination, tiredness, blurred vision, slow-healing wounds and unexplained weight loss.",
+    "self_care": "Limit sugary drinks and refined carbs, walk daily, and check blood sugar if you have a meter.",
+    "see_doctor_if": "You have these symptoms or a family history of diabetes; a simple blood test (fasting sugar, HbA1c) confirms it. Endocrinology manages diabetes.",
+    "emergency_signs": "Vomiting, deep rapid breathing, confusion or fruity-smelling breath."
+  },
+  {
+    "id": "KB-031", "title_en": "Thyroid problems", "title_ar": "مشاكل الغدة الدرقية", "specialization_id": "SPC-13",
+    "keywords_ar": "الغدة الدرقية، الغدة، زيادة الوزن، خمول، سقوط الشعر، رعشة",
+    "symptoms": "Underactive thyroid: tiredness, weight gain, feeling cold, dry skin, hair loss. Overactive thyroid: weight loss, anxiety, tremor, palpitations, heat intolerance.",
+    "self_care": "There is no reliable self-treatment; a blood test (TSH) is needed.",
+    "see_doctor_if": "You notice these symptoms or a swelling in the front of the neck.",
+    "emergency_signs": "Very fast heartbeat with fever and confusion."
+  },
+  {
+    "id": "KB-032", "title_en": "Anxiety and stress", "title_ar": "القلق والتوتر", "specialization_id": "SPC-14",
+    "keywords_ar": "قلق، توتر، خوف، نوبة هلع، متوتر على طول، مش قادر اهدى",
+    "symptoms": "Persistent worry, restlessness, poor concentration, racing heart, muscle tension and trouble sleeping. Panic attacks cause sudden intense fear with physical symptoms.",
+    "self_care": "Slow breathing (inhale 4 seconds, exhale 6 seconds), regular exercise, limit caffeine, keep a sleep routine and talk to someone you trust.",
+    "see_doctor_if": "Anxiety affects work, study, sleep or relationships. Psychiatry offers therapy and, when needed, medication.",
+    "emergency_signs": "Thoughts of harming yourself or others: contact emergency services or a crisis line immediately."
+  },
+  {
+    "id": "KB-033", "title_en": "Insomnia and sleep problems", "title_ar": "الأرق ومشاكل النوم", "specialization_id": "SPC-14",
+    "keywords_ar": "ارق، مش بعرف انام، قلة النوم، صحيان بالليل",
+    "symptoms": "Difficulty falling or staying asleep, or waking too early, leading to daytime tiredness.",
+    "self_care": "Keep fixed sleep and wake times, avoid screens and caffeine in the evening, keep the bedroom dark and cool, and avoid long daytime naps.",
+    "see_doctor_if": "Sleep problems last more than a month or affect daily functioning.",
+    "emergency_signs": "None usually; seek help urgently if accompanied by thoughts of self-harm."
+  },
+  {
+    "id": "KB-034", "title_en": "Menstrual pain and irregular periods", "title_ar": "آلام الدورة الشهرية وعدم انتظامها", "specialization_id": "SPC-10",
+    "keywords_ar": "الدورة، وجع الدورة، الم الحيض، الدورة مش منتظمة، تأخر الدورة",
+    "symptoms": "Cramping lower abdominal pain before or during periods, or cycles that are irregular, very heavy or absent.",
+    "self_care": "Heat pad on the lower abdomen, ibuprofen at the start of pain, gentle exercise and tracking your cycle.",
+    "see_doctor_if": "Pain is severe, periods are very heavy, irregular for several months, or absent (and pregnancy is possible).",
+    "emergency_signs": "Severe one-sided pelvic pain, heavy bleeding with dizziness or fainting, especially if pregnancy is possible."
+  },
+  {
+    "id": "KB-035", "title_en": "Fatigue and anemia", "title_ar": "الإرهاق والأنيميا", "specialization_id": "SPC-01",
+    "keywords_ar": "تعب، ارهاق، انيميا، فقر الدم، دوخة وشحوب، خمول",
+    "symptoms": "Ongoing tiredness, pale skin, shortness of breath on exertion and dizziness. Common causes are iron deficiency anemia, poor sleep, thyroid problems and vitamin deficiencies.",
+    "self_care": "Eat iron-rich foods (red meat, lentils, spinach) with vitamin C, keep regular sleep and stay hydrated.",
+    "see_doctor_if": "Tiredness lasts more than two weeks. A simple blood test (CBC, iron, vitamin D, B12, thyroid) helps find the cause.",
+    "emergency_signs": "Fainting, chest pain or severe shortness of breath."
+  }
+]

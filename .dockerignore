@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.git
+__pycache__
+.pytest_cache
+.venv
+.vscode
+tests
+examples
+data/kb_index.npz
+.cache

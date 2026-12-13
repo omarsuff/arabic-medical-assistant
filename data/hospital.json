@@ -1,0 +1,1122 @@
+{
+  "group": {
+    "id": "HG-01",
+    "name_en": "Wafa Health Group",
+    "name_ar": "مجموعة وفاء الصحية",
+    "tagline_en": "Care you can trust, close to home.",
+    "tagline_ar": "رعاية تثق بها، قريبة منك.",
+    "country": "Egypt",
+    "emergency_number": "123"
+  },
+  "specializations": [
+    {
+      "id": "SPC-01",
+      "name_en": "Internal Medicine",
+      "name_ar": "الباطنة",
+      "description_en": "General adult medicine: fever, infections, fatigue, chronic disease follow-up."
+    },
+    {
+      "id": "SPC-02",
+      "name_en": "Cardiology",
+      "name_ar": "أمراض القلب",
+      "description_en": "Heart and blood vessels: chest pain, palpitations, high blood pressure."
+    },
+    {
+      "id": "SPC-03",
+      "name_en": "Neurology",
+      "name_ar": "المخ والأعصاب",
+      "description_en": "Brain and nerves: headaches, migraine, dizziness, numbness, seizures."
+    },
+    {
+      "id": "SPC-04",
+      "name_en": "Orthopedics",
+      "name_ar": "العظام",
+      "description_en": "Bones, joints and muscles: back pain, fractures, sports injuries."
+    },
+    {
+      "id": "SPC-05",
+      "name_en": "Dermatology",
+      "name_ar": "الجلدية",
+      "description_en": "Skin, hair and nails: rashes, acne, eczema, allergies."
+    },
+    {
+      "id": "SPC-06",
+      "name_en": "Pediatrics",
+      "name_ar": "طب الأطفال",
+      "description_en": "Children's health from newborns to teenagers."
+    },
+    {
+      "id": "SPC-07",
+      "name_en": "ENT",
+      "name_ar": "الأنف والأذن والحنجرة",
+      "description_en": "Ear, nose and throat: sore throat, sinusitis, ear pain, hearing."
+    },
+    {
+      "id": "SPC-08",
+      "name_en": "Ophthalmology",
+      "name_ar": "طب العيون",
+      "description_en": "Eyes and vision: red eye, blurred vision, eye strain."
+    },
+    {
+      "id": "SPC-09",
+      "name_en": "Gastroenterology",
+      "name_ar": "الجهاز الهضمي",
+      "description_en": "Stomach and digestion: abdominal pain, reflux, diarrhea, constipation."
+    },
+    {
+      "id": "SPC-10",
+      "name_en": "Obstetrics & Gynecology",
+      "name_ar": "النساء والتوليد",
+      "description_en": "Women's health, pregnancy and childbirth."
+    },
+    {
+      "id": "SPC-11",
+      "name_en": "Pulmonology",
+      "name_ar": "الأمراض الصدرية",
+      "description_en": "Lungs and breathing: cough, asthma, shortness of breath."
+    },
+    {
+      "id": "SPC-12",
+      "name_en": "Urology",
+      "name_ar": "المسالك البولية",
+      "description_en": "Kidneys and urinary tract: burning urination, kidney stones."
+    },
+    {
+      "id": "SPC-13",
+      "name_en": "Endocrinology",
+      "name_ar": "الغدد الصماء والسكر",
+      "description_en": "Hormones and metabolism: diabetes, thyroid problems."
+    },
+    {
+      "id": "SPC-14",
+      "name_en": "Psychiatry",
+      "name_ar": "الطب النفسي",
+      "description_en": "Mental health: anxiety, depression, sleep problems."
+    }
+  ],
+  "branches": [
+    {
+      "id": "BR-01",
+      "city_en": "Cairo",
+      "city_ar": "القاهرة",
+      "name_en": "Wafa Hospital - Cairo (Nasr City)",
+      "name_ar": "مستشفى وفاء - القاهرة (مدينة نصر)",
+      "country": "Egypt",
+      "address": "Abbas El Akkad St, Nasr City, Cairo",
+      "specialization_ids": [
+        "SPC-01",
+        "SPC-02",
+        "SPC-03",
+        "SPC-04",
+        "SPC-05",
+        "SPC-06",
+        "SPC-07",
+        "SPC-08",
+        "SPC-09",
+        "SPC-10",
+        "SPC-11",
+        "SPC-12",
+        "SPC-13",
+        "SPC-14"
+      ]
+    },
+    {
+      "id": "BR-02",
+      "city_en": "Giza",
+      "city_ar": "الجيزة",
+      "name_en": "Wafa Hospital - Giza (Sheikh Zayed)",
+      "name_ar": "مستشفى وفاء - الجيزة (الشيخ زايد)",
+      "country": "Egypt",
+      "address": "Central Axis, Sheikh Zayed City, Giza",
+      "specialization_ids": [
+        "SPC-01",
+        "SPC-02",
+        "SPC-04",
+        "SPC-06",
+        "SPC-08",
+        "SPC-09",
+        "SPC-10",
+        "SPC-13"
+      ]
+    },
+    {
+      "id": "BR-03",
+      "city_en": "Alexandria",
+      "city_ar": "الإسكندرية",
+      "name_en": "Wafa Hospital - Alexandria (Smouha)",
+      "name_ar": "مستشفى وفاء - الإسكندرية (سموحة)",
+      "country": "Egypt",
+      "address": "Victor Emmanuel Sq, Smouha, Alexandria",
+      "specialization_ids": [
+        "SPC-01",
+        "SPC-02",
+        "SPC-03",
+        "SPC-04",
+        "SPC-05",
+        "SPC-07",
+        "SPC-12"
+      ]
+    },
+    {
+      "id": "BR-04",
+      "city_en": "Mansoura",
+      "city_ar": "المنصورة",
+      "name_en": "Wafa Hospital - Mansoura",
+      "name_ar": "مستشفى وفاء - المنصورة",
+      "country": "Egypt",
+      "address": "El Gomhoreya St, Mansoura, Dakahlia",
+      "specialization_ids": [
+        "SPC-01",
+        "SPC-02",
+        "SPC-03",
+        "SPC-04",
+        "SPC-05",
+        "SPC-06",
+        "SPC-09",
+        "SPC-10",
+        "SPC-11",
+        "SPC-13",
+        "SPC-14"
+      ]
+    },
+    {
+      "id": "BR-05",
+      "city_en": "Assiut",
+      "city_ar": "أسيوط",
+      "name_en": "Wafa Hospital - Assiut",
+      "name_ar": "مستشفى وفاء - أسيوط",
+      "country": "Egypt",
+      "address": "El Gomhoreya St, Assiut",
+      "specialization_ids": [
+        "SPC-01",
+        "SPC-02",
+        "SPC-06",
+        "SPC-07",
+        "SPC-08",
+        "SPC-10",
+        "SPC-11",
+        "SPC-12"
+      ]
+    }
+  ],
+  "doctors": [
+    {
+      "id": "DOC-001",
+      "name_en": "Dr. Ahmed Fathy",
+      "name_ar": "د. أحمد فتحي",
+      "specialization_id": "SPC-01",
+      "branch_id": "BR-01",
+      "title": "Consultant",
+      "years_experience": 18,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Saturday",
+        "Monday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "DOC-002",
+      "name_en": "Dr. Mona El-Sayed",
+      "name_ar": "د. منى السيد",
+      "specialization_id": "SPC-02",
+      "branch_id": "BR-01",
+      "title": "Consultant",
+      "years_experience": 21,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Sunday",
+        "Monday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "DOC-003",
+      "name_en": "Dr. Karim Abdelrahman",
+      "name_ar": "د. كريم عبد الرحمن",
+      "specialization_id": "SPC-02",
+      "branch_id": "BR-01",
+      "title": "Specialist",
+      "years_experience": 9,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Saturday",
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "id": "DOC-004",
+      "name_en": "Dr. Sarah Hassan",
+      "name_ar": "د. سارة حسن",
+      "specialization_id": "SPC-03",
+      "branch_id": "BR-01",
+      "title": "Consultant",
+      "years_experience": 15,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Sunday",
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "id": "DOC-005",
+      "name_en": "Dr. Tarek Mostafa",
+      "name_ar": "د. طارق مصطفى",
+      "specialization_id": "SPC-03",
+      "branch_id": "BR-01",
+      "title": "Specialist",
+      "years_experience": 8,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Saturday",
+        "Monday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "DOC-006",
+      "name_en": "Dr. Hany Gaber",
+      "name_ar": "د. هاني جابر",
+      "specialization_id": "SPC-04",
+      "branch_id": "BR-01",
+      "title": "Consultant",
+      "years_experience": 20,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Sunday",
+        "Monday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "DOC-007",
+      "name_en": "Dr. Sarah Adel",
+      "name_ar": "د. سارة عادل",
+      "specialization_id": "SPC-05",
+      "branch_id": "BR-01",
+      "title": "Specialist",
+      "years_experience": 7,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Saturday",
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "id": "DOC-008",
+      "name_en": "Dr. Nadia Fouad",
+      "name_ar": "د. نادية فؤاد",
+      "specialization_id": "SPC-06",
+      "branch_id": "BR-01",
+      "title": "Consultant",
+      "years_experience": 19,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Sunday",
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "id": "DOC-009",
+      "name_en": "Dr. Omar Shawky",
+      "name_ar": "د. عمر شوقي",
+      "specialization_id": "SPC-07",
+      "branch_id": "BR-01",
+      "title": "Specialist",
+      "years_experience": 10,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Saturday",
+        "Monday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "DOC-010",
+      "name_en": "Dr. Rania Samir",
+      "name_ar": "د. رانيا سمير",
+      "specialization_id": "SPC-08",
+      "branch_id": "BR-01",
+      "title": "Consultant",
+      "years_experience": 14,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Sunday",
+        "Monday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "DOC-011",
+      "name_en": "Dr. Mahmoud Ezzat",
+      "name_ar": "د. محمود عزت",
+      "specialization_id": "SPC-09",
+      "branch_id": "BR-01",
+      "title": "Consultant",
+      "years_experience": 17,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Saturday",
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "id": "DOC-012",
+      "name_en": "Dr. Heba Mansour",
+      "name_ar": "د. هبة منصور",
+      "specialization_id": "SPC-10",
+      "branch_id": "BR-01",
+      "title": "Consultant",
+      "years_experience": 16,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Sunday",
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "id": "DOC-013",
+      "name_en": "Dr. Youssef Kamal",
+      "name_ar": "د. يوسف كمال",
+      "specialization_id": "SPC-11",
+      "branch_id": "BR-01",
+      "title": "Specialist",
+      "years_experience": 11,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Saturday",
+        "Monday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "DOC-014",
+      "name_en": "Dr. Amr Lotfy",
+      "name_ar": "د. عمرو لطفي",
+      "specialization_id": "SPC-12",
+      "branch_id": "BR-01",
+      "title": "Consultant",
+      "years_experience": 22,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Sunday",
+        "Monday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "DOC-015",
+      "name_en": "Dr. Dina Ragab",
+      "name_ar": "د. دينا رجب",
+      "specialization_id": "SPC-13",
+      "branch_id": "BR-01",
+      "title": "Specialist",
+      "years_experience": 9,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Saturday",
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "id": "DOC-016",
+      "name_en": "Dr. Mostafa Helmy",
+      "name_ar": "د. مصطفى حلمي",
+      "specialization_id": "SPC-14",
+      "branch_id": "BR-01",
+      "title": "Consultant",
+      "years_experience": 13,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Sunday",
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "id": "DOC-017",
+      "name_en": "Dr. Ola Badr",
+      "name_ar": "د. علا بدر",
+      "specialization_id": "SPC-01",
+      "branch_id": "BR-02",
+      "title": "Specialist",
+      "years_experience": 8,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Saturday",
+        "Monday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "DOC-018",
+      "name_en": "Dr. Sherif Nabil",
+      "name_ar": "د. شريف نبيل",
+      "specialization_id": "SPC-02",
+      "branch_id": "BR-02",
+      "title": "Consultant",
+      "years_experience": 19,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Sunday",
+        "Monday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "DOC-019",
+      "name_en": "Dr. Wael Hamdy",
+      "name_ar": "د. وائل حمدي",
+      "specialization_id": "SPC-04",
+      "branch_id": "BR-02",
+      "title": "Specialist",
+      "years_experience": 10,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Saturday",
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "id": "DOC-020",
+      "name_en": "Dr. Mai Ashraf",
+      "name_ar": "د. مي أشرف",
+      "specialization_id": "SPC-06",
+      "branch_id": "BR-02",
+      "title": "Specialist",
+      "years_experience": 7,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Sunday",
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "id": "DOC-021",
+      "name_en": "Dr. Hossam Zaki",
+      "name_ar": "د. حسام زكي",
+      "specialization_id": "SPC-08",
+      "branch_id": "BR-02",
+      "title": "Consultant",
+      "years_experience": 15,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Saturday",
+        "Monday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "DOC-022",
+      "name_en": "Dr. Ingy Farouk",
+      "name_ar": "د. إنجي فاروق",
+      "specialization_id": "SPC-09",
+      "branch_id": "BR-02",
+      "title": "Specialist",
+      "years_experience": 9,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Sunday",
+        "Monday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "DOC-023",
+      "name_en": "Dr. Salma Wahba",
+      "name_ar": "د. سلمى وهبة",
+      "specialization_id": "SPC-10",
+      "branch_id": "BR-02",
+      "title": "Consultant",
+      "years_experience": 18,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Saturday",
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "id": "DOC-024",
+      "name_en": "Dr. Bassem Ramzy",
+      "name_ar": "د. باسم رمزي",
+      "specialization_id": "SPC-13",
+      "branch_id": "BR-02",
+      "title": "Consultant",
+      "years_experience": 16,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Sunday",
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "id": "DOC-025",
+      "name_en": "Dr. Ayman Soliman",
+      "name_ar": "د. أيمن سليمان",
+      "specialization_id": "SPC-01",
+      "branch_id": "BR-03",
+      "title": "Consultant",
+      "years_experience": 20,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Saturday",
+        "Monday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "DOC-026",
+      "name_en": "Dr. Ghada Hafez",
+      "name_ar": "د. غادة حافظ",
+      "specialization_id": "SPC-02",
+      "branch_id": "BR-03",
+      "title": "Specialist",
+      "years_experience": 11,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Sunday",
+        "Monday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "DOC-027",
+      "name_en": "Dr. Islam Ashour",
+      "name_ar": "د. إسلام عاشور",
+      "specialization_id": "SPC-03",
+      "branch_id": "BR-03",
+      "title": "Consultant",
+      "years_experience": 14,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Saturday",
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "id": "DOC-028",
+      "name_en": "Dr. Nermeen Saad",
+      "name_ar": "د. نرمين سعد",
+      "specialization_id": "SPC-04",
+      "branch_id": "BR-03",
+      "title": "Specialist",
+      "years_experience": 8,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Sunday",
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "id": "DOC-029",
+      "name_en": "Dr. Rasha Kandil",
+      "name_ar": "د. رشا قنديل",
+      "specialization_id": "SPC-05",
+      "branch_id": "BR-03",
+      "title": "Consultant",
+      "years_experience": 17,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Saturday",
+        "Monday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "DOC-030",
+      "name_en": "Dr. Mohamed Elsherbiny",
+      "name_ar": "د. محمد الشربيني",
+      "specialization_id": "SPC-07",
+      "branch_id": "BR-03",
+      "title": "Specialist",
+      "years_experience": 12,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Sunday",
+        "Monday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "DOC-031",
+      "name_en": "Dr. Adel Abouzeid",
+      "name_ar": "د. عادل أبو زيد",
+      "specialization_id": "SPC-12",
+      "branch_id": "BR-03",
+      "title": "Consultant",
+      "years_experience": 23,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Saturday",
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "id": "DOC-032",
+      "name_en": "Dr. Hesham Abdelaziz",
+      "name_ar": "د. هشام عبد العزيز",
+      "specialization_id": "SPC-01",
+      "branch_id": "BR-04",
+      "title": "Consultant",
+      "years_experience": 16,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Sunday",
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "id": "DOC-033",
+      "name_en": "Dr. Khalid Al-Mansouri",
+      "name_ar": "د. خالد المنصوري",
+      "specialization_id": "SPC-02",
+      "branch_id": "BR-04",
+      "title": "Consultant",
+      "years_experience": 22,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Saturday",
+        "Monday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "DOC-034",
+      "name_en": "Dr. Layla Nasser",
+      "name_ar": "د. ليلى ناصر",
+      "specialization_id": "SPC-02",
+      "branch_id": "BR-04",
+      "title": "Specialist",
+      "years_experience": 10,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Sunday",
+        "Monday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "DOC-035",
+      "name_en": "Dr. Ashraf Mokhtar",
+      "name_ar": "د. أشرف مختار",
+      "specialization_id": "SPC-03",
+      "branch_id": "BR-04",
+      "title": "Consultant",
+      "years_experience": 18,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Saturday",
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "id": "DOC-036",
+      "name_en": "Dr. Ramy Saleh",
+      "name_ar": "د. رامي صالح",
+      "specialization_id": "SPC-04",
+      "branch_id": "BR-04",
+      "title": "Specialist",
+      "years_experience": 9,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Sunday",
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "id": "DOC-037",
+      "name_en": "Dr. Nourhan Essam",
+      "name_ar": "د. نورهان عصام",
+      "specialization_id": "SPC-05",
+      "branch_id": "BR-04",
+      "title": "Specialist",
+      "years_experience": 8,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Saturday",
+        "Monday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "DOC-038",
+      "name_en": "Dr. Reem Abdallah",
+      "name_ar": "د. ريم عبد الله",
+      "specialization_id": "SPC-06",
+      "branch_id": "BR-04",
+      "title": "Consultant",
+      "years_experience": 15,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Sunday",
+        "Monday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "DOC-039",
+      "name_en": "Dr. Samy Barakat",
+      "name_ar": "د. سامي بركات",
+      "specialization_id": "SPC-09",
+      "branch_id": "BR-04",
+      "title": "Consultant",
+      "years_experience": 19,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Saturday",
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "id": "DOC-040",
+      "name_en": "Dr. Hala Mahmoud",
+      "name_ar": "د. هالة محمود",
+      "specialization_id": "SPC-10",
+      "branch_id": "BR-04",
+      "title": "Consultant",
+      "years_experience": 17,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Sunday",
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "id": "DOC-041",
+      "name_en": "Dr. Maged Tawfik",
+      "name_ar": "د. ماجد توفيق",
+      "specialization_id": "SPC-11",
+      "branch_id": "BR-04",
+      "title": "Specialist",
+      "years_experience": 11,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Saturday",
+        "Monday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "DOC-042",
+      "name_en": "Dr. Sameh Elnaggar",
+      "name_ar": "د. سامح النجار",
+      "specialization_id": "SPC-13",
+      "branch_id": "BR-04",
+      "title": "Consultant",
+      "years_experience": 20,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Sunday",
+        "Monday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "DOC-043",
+      "name_en": "Dr. Lamia Fawzy",
+      "name_ar": "د. لمياء فوزي",
+      "specialization_id": "SPC-14",
+      "branch_id": "BR-04",
+      "title": "Specialist",
+      "years_experience": 9,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Saturday",
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "id": "DOC-044",
+      "name_en": "Dr. Hassan Bakr",
+      "name_ar": "د. حسن بكر",
+      "specialization_id": "SPC-01",
+      "branch_id": "BR-05",
+      "title": "Specialist",
+      "years_experience": 10,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Sunday",
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "id": "DOC-045",
+      "name_en": "Dr. Waleed Hegazy",
+      "name_ar": "د. وليد حجازي",
+      "specialization_id": "SPC-02",
+      "branch_id": "BR-05",
+      "title": "Consultant",
+      "years_experience": 21,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Saturday",
+        "Monday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "DOC-046",
+      "name_en": "Dr. Amal Ghoneim",
+      "name_ar": "د. آمال غنيم",
+      "specialization_id": "SPC-06",
+      "branch_id": "BR-05",
+      "title": "Specialist",
+      "years_experience": 8,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Sunday",
+        "Monday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "DOC-047",
+      "name_en": "Dr. Ziad Ibrahim",
+      "name_ar": "د. زياد إبراهيم",
+      "specialization_id": "SPC-07",
+      "branch_id": "BR-05",
+      "title": "Consultant",
+      "years_experience": 16,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Saturday",
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "id": "DOC-048",
+      "name_en": "Dr. Afnan Hamed",
+      "name_ar": "د. أفنان حامد",
+      "specialization_id": "SPC-08",
+      "branch_id": "BR-05",
+      "title": "Specialist",
+      "years_experience": 7,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Sunday",
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "id": "DOC-049",
+      "name_en": "Dr. Maha Sabry",
+      "name_ar": "د. مها صبري",
+      "specialization_id": "SPC-10",
+      "branch_id": "BR-05",
+      "title": "Consultant",
+      "years_experience": 18,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Saturday",
+        "Monday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "DOC-050",
+      "name_en": "Dr. Ramadan Shaker",
+      "name_ar": "د. رمضان شاكر",
+      "specialization_id": "SPC-11",
+      "branch_id": "BR-05",
+      "title": "Consultant",
+      "years_experience": 14,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Sunday",
+        "Monday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "DOC-051",
+      "name_en": "Dr. Fady Gerges",
+      "name_ar": "د. فادي جرجس",
+      "specialization_id": "SPC-12",
+      "branch_id": "BR-05",
+      "title": "Specialist",
+      "years_experience": 9,
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "available_days": [
+        "Saturday",
+        "Tuesday",
+        "Thursday"
+      ]
+    }
+  ]
+}
