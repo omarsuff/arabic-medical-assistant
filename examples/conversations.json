@@ -6,7 +6,7 @@
         "user": "I've been having a severe headache and fever for two days, what should I do?",
         "response": {
           "type": "answer",
-          "answer": "I’m sorry you’re dealing with a severe headache and fever. A common cause for this combination is a viral infection, but because the symptoms have persisted for two days, it’s wise to seek medical evaluation. In the meantime, rest, drink plenty of fluids, keep your head in a dark, quiet environment, and take paracetamol as directed on the label to help lower the fever and ease the headache. Monitor your temperature every few hours. If the fever stays above 38.5 °C for more than two days, or if the headache becomes more intense, you start to feel confused, drowsy, or if you notice a stiff neck or any rash that doesn’t fade when pressed, please go to an emergency department or call 123 immediately. Otherwise, an appointment with one of our Internal Medicine doctors would be the first step. Would you like me to book an appointment with one of our internal medicine specialists?",
+          "answer": "I’m sorry you’re experiencing a severe headache with fever for two days. This pattern is commonly related to a viral infection such as the flu, but when the fever and headache persist beyond 48 hours, a medical evaluation is advised. In the meantime, rest, stay well‑hydrated, avoid bright lights, and take paracetamol (acetaminophen) as directed on the label to help reduce fever and pain. Keep an eye on your temperature—if it stays above 38.5 °C for more than two days, or if you notice any worsening symptoms such as a stiff neck, a purple rash that doesn’t fade, confusion, drowsiness, or seizures, please seek urgent care or call the national ambulance number 123 immediately. Otherwise, an appointment with one of our internal medicine doctors would be a good next step to determine the exact cause and appropriate treatment. Would you like me to book you an appointment with one of our internal medicine specialists?",
           "suggested_specialty": "Internal Medicine",
           "suggested_specialty_id": "SPC-01",
           "sources": [
@@ -21,10 +21,14 @@
         "user": "I'm 30 and otherwise healthy. Could it just be the flu?",
         "response": {
           "type": "answer",
-          "answer": "It’s quite possible that the combination of headache and fever is due to the flu, especially if you’re otherwise healthy and 30 years old. Rest, stay well‑hydrated, and use paracetamol (acetaminophen) to reduce fever and ease the headache. Monitor your temperature and watch for any worsening symptoms such as persistent high fever, severe headache, confusion, or a stiff neck. If the fever stays above 38.5 °C for more than two days, or if the headache becomes more intense, you should seek medical attention. Would you like me to book an appointment with one of our Internal Medicine doctors?",
+          "answer": "I’m sorry you’re not feeling well. A severe headache with a fever that lasts a couple of days can often be due to the flu or another viral infection, especially if you’re otherwise healthy. You can try resting, staying well‑hydrated, avoiding bright lights, and taking paracetamol (acetaminophen) as directed on the label to help reduce the fever and relieve the headache. If your temperature stays above 38.5 °C for more than two days, or if the headache becomes more intense or is accompanied by additional symptoms such as nausea, vomiting, stiff neck, or rash, you should see a doctor for further evaluation. Would you like me to book you an appointment with one of our internal medicine specialists?",
           "suggested_specialty": "Internal Medicine",
           "suggested_specialty_id": "SPC-01",
           "sources": [
+            {
+              "id": "KB-004",
+              "title": "Common cold and flu"
+            },
             {
               "id": "KB-003",
               "title": "Headache with fever"
@@ -36,7 +40,7 @@
         "user": "OK, yes. I'd like to book an appointment at the Cairo branch.",
         "response": {
           "type": "answer",
-          "answer": "Here are the available Internal Medicine specialists at our Cairo branch:\n\n- **Dr. Ahmed Fathy** – Consultant (18 years of experience).  \n  **Available days:** Saturday, Monday, Wednesday.\n\nWhich doctor would you like to schedule an appointment with?",
+          "answer": "Here are the internal medicine doctors available at our Cairo branch:\n\n- **Dr. Ahmed Fathy** – Consultant, 18 years of experience, available on Saturday, Monday, and Wednesday.\n\nWhich doctor would you like to book an appointment with? If you’d like to see Dr. Ahmed Fathy, just let me know and we’ll confirm the appointment.",
           "suggested_specialty": null,
           "suggested_specialty_id": null,
           "sources": []
@@ -73,7 +77,7 @@
         "user": "عندي صداع في نص راسي بييجي كل أسبوع ومعاه غثيان وبتضايق من النور",
         "response": {
           "type": "answer",
-          "answer": "يبدو أن صداعك مع الغثيان وحساسية الضوء يشير إلى صداع نصفي (Migraine). يُنصح بالاستراحة في غرفة هادئة ومظلمة، شرب الكثير من السوائل، وضع كمادات باردة على الجبين، واستخدام مسكن الألم مبكرًا أثناء حدوث النوبة. إذا كانت النوبات تتكرر كل أسبوع وتؤثر على حياتك اليومية أو لا تستجيب للمسكنات المعتادة، يجب أن ترى طبيبًا. في مثل هذه الحالات يُفضل زيارة أخصائي الأمراض العصبية (Neurology) لتقييم شامل ووضع خطة علاجية مناسبة. هل تودّ أن أحجز لك موعداً مع أحد أطباء المخ والأعصاب لدينا؟",
+          "answer": "أفهم أن هذا الوضع يمكن أن يكون مزعجًا جدًا. الصداع النصفي (الشقيقة) يتسم بوجود صداع أحادي الجانب مع غثيان وحساسية للضوء، وهو ما يبدو مشابهًا لما تصفه. في البداية، يمكنك تجربة الراحة في غرفة هادئة ومظلمة، شرب الماء بانتظام، وضع كمادات باردة على الجبهة، واستخدام مسكن الألم (باراسيتامول أو إيبوبروفين) في بداية النوبة. حاول تدوين مواعيد النوبات وتحديد مسببات مثل القلق أو نقص النوم لتساعدك على تجنبها. إذا استمرت النوبات أكثر من أسبوعين، أصبحت أكثر شدة، أو لم تستجب للمسكنات، أو ظهرت أعراض أخرى مثل صعوبة في الكلام أو فقدان الرؤية، ينبغي عليك مراجعة طبيب متخصص. أود مساعدتك في حجز موعد مع أحد أطباء المخ والأعصاب في مجموعتنا، هل تودّ ذلك؟",
           "suggested_specialty": "Neurology",
           "suggested_specialty_id": "SPC-03",
           "sources": [
@@ -96,21 +100,13 @@
         "user": "هل ممكن يكون السبب قلة النوم؟",
         "response": {
           "type": "answer",
-          "answer": "أنت محق، قلة النوم تعتبر واحدة من أهم المحفزات لصداع النصفي، خاصةً إذا كان يحدث في نفس الوقت كل أسبوع. حاول تنظيم نومك على مدار 7-8 ساعات يوميًا، وتجنب المنبهات قبل النوم، وتأكد من تهوية غرفة النوم. استعمل تقنيات الاسترخاء مثل التنفس العميق أو التأمل قبل النوم لتقليل التوتر. إذا استمرت النوبات أو بدأت تترافق مع أعراض شديدة مثل الغثيان المستمر أو تغيرات في الرؤية، يجب استشارة طبيب لتقييم شامل. هل تودّ أن أحجز لك موعداً مع أحد أطباء المخ والأعصاب لدينا؟",
+          "answer": "نعم، قلة النوم أو اضطراب النوم قد يكون سببًا في ظهور الصداع النصفي أو زيادة حدته. فالتعرض للضغط الناجم عن عدم كفاية النوم قد يحفّز الدورة الدموية ويُؤدّي إلى نوبات الصداع. حاول تحسين عادات النوم: الحفاظ على مواعيد ثابتة للذهاب إلى الفراش والاستيقاظ، تجنب المنبهات مثل القهوة والشاي قبل النوم، وتجنب استخدام الأجهزة الإلكترونية في الساعات الأخيرة من اليوم. كما يُفضَّل خلق بيئة مريحة للغرفة، مع درجة حرارة مناسبة وإضاءة خافتة. إذا استمرت النوبات أكثر من أسبوعين، أو ازدادت شدتها، أو ظهرت أعراض أخرى، يُستحسن مراجعة طبيب مختص.\nهل تودّ أن أحجز لك موعدًا مع أحد أطباء المخ والأعصاب لدينا؟",
           "suggested_specialty": "Neurology",
           "suggested_specialty_id": "SPC-03",
           "sources": [
             {
-              "id": "KB-003",
-              "title": "Headache with fever"
-            },
-            {
-              "id": "KB-010",
-              "title": "High blood pressure"
-            },
-            {
-              "id": "KB-002",
-              "title": "Migraine"
+              "id": "KB-033",
+              "title": "Insomnia and sleep problems"
             }
           ]
         }
@@ -119,7 +115,7 @@
         "user": "نعم، أريد حجز موعد مع دكتورة سارة في فرع القاهرة",
         "response": {
           "type": "answer",
-          "answer": "يبدو أن هناك أكثر من دكتورة سارة متاحة في فرع القاهرة:\n\n1. **د. سارة حسن** – أخصائية **المخ والأعصاب**، متوفرة أيام **الأحد، الثلاثاء، الخميس**.  \n2. **د. سارة عادل** – أخصائية **الجلدية**، متوفرة أيام **السبت، الثلاثاء، الخميس**.\n\nمن أيٍّ من هذه الأخصائيات تفضل أن تقومي بموعدك؟",
+          "answer": "نرجو اختيار الدكتورة المناسبة لكِ من الخيارات التالية:\n\n1. **د. سارة حسن** – طبيبة مخ وأعصاب (Neurology) – فرع القاهرة – متاحة أيام الأحد، الثلاثاء، الخميس.  \n2. **د. سارة عادل** – طبيبة جلدية (Dermatology) – فرع القاهرة – متاحة أيام السبت، الثلاثاء، الخميس.\n\nمن فضلك أخبرينا أيهما تفضلين، وسنقوم بحجز موعدكِ.",
           "suggested_specialty": null,
           "suggested_specialty_id": null,
           "sources": []
@@ -378,7 +374,7 @@
         "user": "Book me with Dr. Sarah",
         "response": {
           "type": "answer",
-          "answer": "We found two doctors named Dr. Sarah:\n\n1. **Dr. Sarah Hassan** – Neurology, Cairo branch – available Sunday, Tuesday, Thursday.  \n2. **Dr. Sarah Adel** – Dermatology, Cairo branch – available Saturday, Tuesday, Thursday.\n\nWhich one would you like to book an appointment with?",
+          "answer": "We found two doctors named Dr. Sarah:\n1️⃣ Dr. Sarah Hassan – Neurology (الدماغ والأعصاب), Cairo branch, available on Sunday, Tuesday, and Thursday.\n2️⃣ Dr. Sarah Adel – Dermatology (الجلدية), Cairo branch, available on Saturday, Tuesday, and Thursday.\nWhich one would you like to book an appointment with?",
           "suggested_specialty": null,
           "suggested_specialty_id": null,
           "sources": []
@@ -416,7 +412,7 @@
     },
     "chat_response": {
       "type": "answer",
-      "answer": "أولًا، إذا كان ألم الصدر شديدًا مع ضيق نفس غير مريح، أو صعوبة في الكلام، أو شفاه زرقاء، أو ألم ينتشر إلى الذراع أو الفك، يجب عليك الاتصال برقم الطوارئ 123 في مصر أو التوجه مباشرةً إلى أقرب قسم الطوارئ. في الحالات التي لا تتوفر فيها هذه العلامات، يفضَّل أن تتوقف عن أي نشاط وتستريح، وتستخدم جهاز الاستنشاق إذا كنت تعاني من الربو، ولا تتناول أدوية غير مخصصة لك. يجب استشارة طبيب في أقرب وقت ممكن لتقييم السبب وإجراء الفحوصات اللازمة. هل ترغب في حجز موعد مع أحد أطباء أمراض القلب لدينا؟",
+      "answer": "اتصل بالإسعاف على 123 فوراً أو توجّه إلى أقرب قسم طوارئ. \n\nسوء الصدر مع ضيق التنفس قد يشير إلى مشكلة قلبية خطيرة. من الأفضل أن تتلقى تقييمًا طارئًا. \n\nبعد الحماية الطارئة، قد تكون هناك حاجة لتقييم طبي شامل مع أخصائي أمراض القلب لتحديد سبب الألم والضيق. \n\nهل تودّ أن أحجز لك موعداً مع أحد أطباء أمراض القلب في مجموعة وفاء؟",
       "suggested_specialty": "Cardiology",
       "suggested_specialty_id": "SPC-02",
       "sources": [
@@ -427,10 +423,6 @@
         {
           "id": "KB-008",
           "title": "Chest pain"
-        },
-        {
-          "id": "KB-005",
-          "title": "Sore throat and tonsillitis"
         }
       ]
     }

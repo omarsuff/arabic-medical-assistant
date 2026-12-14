@@ -315,3 +315,11 @@ def test_provider_rejection_on_other_message_gives_rephrase_text(engine, llm):
     llm.chat.completions.create = _always_rejected
     out = engine.handle("s27", "I have a fever")
     assert out["type"] == "answer" and "rephrase" in out["answer"]
+
+
+def test_sources_need_a_specific_shared_word(engine, kb):
+    q = "I have chest pain and can't breathe"
+    ear = next(e for e in kb.entries if e["id"] == "KB-007")
+    chest = next(e for e in kb.entries if e["id"] == "KB-008")
+    out = engine._answer_payload("x", "Cardiology", [(chest, 0.7), (ear, 0.65)], q)
+    assert [s["id"] for s in out["sources"]] == ["KB-008"]

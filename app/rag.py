@@ -63,6 +63,8 @@ _STOPWORDS = {
     "did", "when", "why", "which", "who", "there", "they", "them", "very", "some", "any", "much", "more",
     "واحس", "وحاسس", "زاد", "لو", "طب", "دكتور", "مستشفى", "دواء", "خطير", "امتى", "ازاي", "قد",
 }
+# Too general to show that an entry is about the user's problem ("pain" matches "Ear pain").
+_GENERIC_SYMPTOM_WORDS = {"pain", "pains", "ache", "aches", "hurt", "hurts", "الم", "وجع", "اوجاع", "مؤلم"}
 LEXICAL_WEIGHT = 0.35
 # Drop retrieved entries that score far below the best match, so weak, unrelated entries
 # are neither shown to the model nor listed as sources.
@@ -162,6 +164,11 @@ class KnowledgeBase:
         top = np.argsort(-scores)[:k]
         best = float(scores[top[0]])
         return [(self.entries[i], float(scores[i])) for i in top if scores[i] >= best - RELATIVE_CUTOFF]
+
+    def shares_keywords(self, query: str, entry: dict) -> bool:
+        """Whether the entry contains at least one of the query's keywords."""
+        vocab = self._vocab[self.entries.index(entry)]
+        return any(_token_hit(t, vocab) for t in _keywords(query) - _GENERIC_SYMPTOM_WORDS)
 
     def _lexical_scores(self, query: str) -> np.ndarray:
         q = _keywords(query)

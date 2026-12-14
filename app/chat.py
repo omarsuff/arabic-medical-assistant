@@ -277,7 +277,7 @@ class ChatEngine:
                 answer = self._ensure_booking_offer(answer, suggested, message)
             turn.append({"role": "assistant", "content": answer})
             self.sessions.append(session_id, turn)
-            return self._answer_payload(answer, suggested, [] if used_tools else results)
+            return self._answer_payload(answer, suggested, [] if used_tools else results, message)
 
         # The model kept calling tools without resolving anything.
         fallback = self._fallback_text(message)
@@ -345,7 +345,7 @@ class ChatEngine:
             log.info("Filled missing %s arguments from the user's message: %s", tool, filled)
         return filled
 
-    def _answer_payload(self, answer: str, suggested: str | None, results) -> dict[str, Any]:
+    def _answer_payload(self, answer: str, suggested: str | None, results, message: str = "") -> dict[str, Any]:
         spec = self.h.find_specialization(suggested) if suggested else None
         # Sources belong to medical answers, which always suggest a specialty. A reply about
         # bookings or doctors (no suggested specialty) shows none.
@@ -354,6 +354,12 @@ class ChatEngine:
         best = max((score for _, score in results), default=0.0)
         results = [(e, score) for e, score in results
                    if score >= SOURCE_MIN_SCORE and score >= best - SOURCE_MARGIN]
+        # Prefer sources that share a symptom word with the message; an entry that only scored on
+        # embedding similarity (e.g. "Ear pain" for chest pain) is not listed. If none share a word
+        # (dialect phrasing), keep the embedding matches.
+        overlapping = [(e, score) for e, score in results if self.kb.shares_keywords(message, e)]
+        if overlapping:
+            results = overlapping
         return {
             "type": "answer",
             "answer": answer,
