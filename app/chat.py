@@ -19,6 +19,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+from types import SimpleNamespace
 import threading
 import uuid
 from typing import Any
@@ -43,6 +44,47 @@ _LOOKUP_PATTERN = re.compile(
     r"|فروع|فرع|الفروع|دكاتره|دكاترة|الدكاتره|اطباء|أطباء|الاطباء|الأطباء|تخصصات|التخصصات|اقسام|أقسام|عيادات",
     re.IGNORECASE)
 SOURCE_MIN_SCORE = 0.30
+# Sources shown to the user must score close to the best match; weaker hits (e.g. "Ear pain"
+# for chest pain, matched only on the word "pain") still feed the model but are not listed.
+SOURCE_MARGIN = 0.15
+# A message whose best knowledge-base match scores below this is treated as a follow-up and is
+# searched together with the previous user message.
+FOLLOW_UP_MAX_SCORE = 0.5
+
+_BRANCH_WORDS = re.compile(r"\b(branch(es)?|locations)\b|فروع|فرع|الفروع", re.IGNORECASE)
+_SPEC_WORDS = re.compile(r"\b(specialties|specialities|speciali[sz]ations|departments|clinics)\b"
+                         r"|تخصصات|التخصصات|اقسام|أقسام|عيادات", re.IGNORECASE)
+
+
+# "a branch in Riyadh?" / "فرع في الرياض؟": the place the user asks about, even if we have no branch there.
+_LOCATION_PATTERN = re.compile(r"\b(?:in|at|near)\s+([A-Za-z][A-Za-z\-]+)|(?:^|\s)(?:في|ب)\s+([\u0621-\u064a]+)",
+                               re.IGNORECASE)
+_NOT_LOCATIONS = {"egypt", "مصر", "the", "your", "you", "all", "each", "every", "which", "my", "them", "it",
+                  "total", "general", "person", "town", "city"}
+
+
+def _asked_location(message: str) -> str | None:
+    if not _BRANCH_WORDS.search(message):
+        return None
+    m = _LOCATION_PATTERN.search(message)
+    if not m:
+        return None
+    place = m.group(1) or m.group(2)
+    return None if place.lower() in _NOT_LOCATIONS else place
+
+
+def _guess_lookup_call(message: str):
+    """Pick the lookup tool from the question's wording, for when the model won't call one."""
+    if _BRANCH_WORDS.search(message):
+        name = ACTION_LIST_BRANCHES
+    elif _SPEC_WORDS.search(message):
+        name = ACTION_LIST_SPECIALIZATIONS
+    elif _LOOKUP_PATTERN.search(message):
+        name = ACTION_LIST_DOCTORS
+    else:
+        return None
+    call = SimpleNamespace(id="call_fallback", function=SimpleNamespace(name=name, arguments="{}"))
+    return SimpleNamespace(content=None, tool_calls=[call])
 
 
 def _compact(payload: dict) -> dict:
@@ -106,11 +148,18 @@ class ChatEngine:
     def new_session_id() -> str:
         return uuid.uuid4().hex
 
-    def _retrieval_query(self, history: list[dict], message: str) -> str:
-        # Include the previous user message so short follow-ups ("and if it gets worse?")
-        # still retrieve the right condition.
+    def _retrieve(self, history: list[dict], message: str):
+        """Search the knowledge base for this message. A message that names its own symptoms is
+        searched alone, so the previous topic cannot pull results away from it. A short follow-up
+        ("and if it gets worse?") matches nothing well on its own, so it is searched together with
+        the previous user message."""
+        results = self.kb.search(message, self.top_k)
+        if results and results[0][1] >= FOLLOW_UP_MAX_SCORE:
+            return results
         prev = [m["content"] for m in history if m["role"] == "user" and isinstance(m.get("content"), str)]
-        return "\n".join(prev[-1:] + [message])
+        if not prev:
+            return results
+        return self.kb.search(prev[-1] + "\n" + message, self.top_k)
 
     def _call_llm(self, messages: list[dict], tool_choice: str = "auto"):
         tool_errors = 0
@@ -142,11 +191,25 @@ class ChatEngine:
                     log.warning("Provider rejected %r; continuing without it", k)
                     self.optional_params.pop(k)
 
+    def _next_message(self, messages: list[dict], message: str, is_lookup: bool):
+        """One model reply. If the provider still rejects the model's output after the retries in
+        _call_llm (e.g. "Tool choice is none, but model called a tool"), a lookup question falls back
+        to choosing the lookup from its wording, and anything else to an empty reply, which ends in
+        the "please rephrase" text instead of an error."""
+        try:
+            return self._call_llm(messages).choices[0].message
+        except Exception as e:  # noqa: BLE001
+            if getattr(e, "status_code", None) != 400 or "tool" not in str(e).lower():
+                raise
+            log.warning("Model reply rejected by the provider: %s", e)
+            guessed = _guess_lookup_call(message) if is_lookup else None
+            return guessed or SimpleNamespace(content="", tool_calls=None)
+
     def handle(self, session_id: str, message: str) -> dict[str, Any]:
         history = self.sessions.get(session_id)
         user_msg = {"role": "user", "content": message}
 
-        results = self.kb.search(self._retrieval_query(history, message), self.top_k)
+        results = self._retrieve(history, message)
         language = "Arabic" if is_arabic(message) else "English"
         context_msg = {"role": "system", "content": build_context_message(
             self.h, self.kb.format_context(results), language)}
@@ -156,18 +219,29 @@ class ChatEngine:
 
         is_lookup = bool(_LOOKUP_PATTERN.search(message))
         for _ in range(MAX_TOOL_ROUNDS):
-            msg = self._call_llm(messages).choices[0].message
+            msg = self._next_message(messages, message, is_lookup and len(turn) == 1)
             if not msg.tool_calls and is_lookup and len(turn) == 1:
                 log.info("Lookup question answered without a tool; asking again with a tool required")
-                retry = self._call_llm(messages, tool_choice="required").choices[0].message
-                if retry.tool_calls:
+                try:
+                    retry = self._call_llm(messages, tool_choice="required").choices[0].message
+                except Exception as e:  # noqa: BLE001
+                    # Some providers reject the request when the model still won't call a tool.
+                    if getattr(e, "status_code", None) != 400:
+                        raise
+                    log.warning("Model refused the required tool call; choosing the lookup from the question")
+                    retry = None
+                if retry is not None and retry.tool_calls:
                     msg = retry
+                else:
+                    guessed = _guess_lookup_call(message)
+                    if guessed:
+                        msg = guessed
             # Some models occasionally return an empty message: ask again (up to twice).
             for _attempt in range(2):
                 if msg.tool_calls or self._parse_answer(msg.content)[0]:
                     break
                 log.warning("Empty reply from the model; retrying")
-                msg = self._call_llm(messages).choices[0].message
+                msg = self._next_message(messages, message, False)
 
             if msg.tool_calls:
                 call = msg.tool_calls[0]
@@ -199,6 +273,8 @@ class ChatEngine:
             if not answer:
                 answer = self._fallback_text(message)
             used_tools = len(turn) > 1  # a clarifying question after a tool call, not a medical answer
+            if not used_tools:
+                answer = self._ensure_booking_offer(answer, suggested, message)
             turn.append({"role": "assistant", "content": answer})
             self.sessions.append(session_id, turn)
             return self._answer_payload(answer, suggested, [] if used_tools else results)
@@ -208,6 +284,18 @@ class ChatEngine:
         turn.append({"role": "assistant", "content": fallback})
         self.sessions.append(session_id, turn)
         return self._answer_payload(fallback, None, [])
+
+    def _ensure_booking_offer(self, answer: str, suggested: str | None, message: str) -> str:
+        """Every medical answer must end by offering a booking. The prompt asks for it; if the
+        model still ends a medical answer without a question, add the offer here."""
+        spec = self.h.find_specialization(suggested) if suggested else None
+        if not spec or answer.rstrip().endswith(("?", "؟")):
+            return answer
+        if is_arabic(message):
+            offer = f"هل تود أن أحجز لك موعداً مع طبيب {spec['name_ar']} لدينا؟"
+        else:
+            offer = f"Would you like me to book you an appointment with one of our {spec['name_en']} doctors?"
+        return f"{answer.rstrip()} {offer}"
 
     @staticmethod
     def _fallback_text(message: str) -> str:
@@ -248,6 +336,11 @@ class ChatEngine:
             branch = self.h.branch_mentioned(message)
             if branch:
                 filled["branch"] = branch["city_en"]
+        if tool == ACTION_LIST_BRANCHES and not filled.get("city"):
+            branch = self.h.branch_mentioned(message)
+            city = branch["city_en"] if branch else _asked_location(message)
+            if city:
+                filled["city"] = city
         if filled != args:
             log.info("Filled missing %s arguments from the user's message: %s", tool, filled)
         return filled
@@ -258,10 +351,13 @@ class ChatEngine:
         # bookings or doctors (no suggested specialty) shows none.
         if not spec:
             results = []
+        best = max((score for _, score in results), default=0.0)
+        results = [(e, score) for e, score in results
+                   if score >= SOURCE_MIN_SCORE and score >= best - SOURCE_MARGIN]
         return {
             "type": "answer",
             "answer": answer,
             "suggested_specialty": spec["name_en"] if spec else None,
             "suggested_specialty_id": spec["id"] if spec else None,
-            "sources": [{"id": e["id"], "title": e["title_en"]} for e, score in results if score >= SOURCE_MIN_SCORE],
+            "sources": [{"id": e["id"], "title": e["title_en"]} for e, score in results],
         }

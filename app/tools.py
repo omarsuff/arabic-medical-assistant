@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from .hospital import HospitalData
+from .text_utils import normalize
 
 ACTION_BOOK = "book_appointment"
 ACTION_LIST_DOCTORS = "list_doctors"
@@ -25,6 +26,10 @@ ACTION_DOCTOR_INFO = "doctor_info"
 
 
 def _fn(name: str, description: str, properties: dict, required: list[str] | None = None) -> dict:
+    # Optional fields also accept null: some models send "city": null instead of leaving it out,
+    # and strict providers (e.g. Groq) reject the whole call if the schema does not allow that.
+    properties = {k: v if k in (required or []) else {**v, "type": [v["type"], "null"]}
+                  for k, v in properties.items()}
     return {
         "type": "function",
         "function": {
@@ -39,6 +44,8 @@ def _fn(name: str, description: str, properties: dict, required: list[str] | Non
         },
     }
 
+
+_COUNTRY_NAMES = {"egypt", "مصر"}
 
 _BRANCH = {"type": "string", "description": "Branch city or name as the user said it, e.g. 'Cairo', 'المنصورة', 'Alex'."}
 _SPEC = {"type": "string", "description": "Medical specialization as the user said it or as you recommended it, e.g. 'Neurology', 'heart doctor', 'جلدية'."}
@@ -64,8 +71,11 @@ TOOL_SCHEMAS: list[dict] = [
         "The user asks which specializations / departments / clinics are available, at one branch or across the group.",
         {"branch": _BRANCH}),
     _fn(ACTION_LIST_BRANCHES,
-        "The user asks about the hospital's branches / locations / addresses, optionally which branches offer a specialization.",
-        {"specialization": _SPEC}),
+        "The user asks about the hospital's branches / locations / addresses, optionally which branches offer a "
+        "specialization, or whether there is a branch in a particular city.",
+        {"specialization": _SPEC,
+         "city": {"type": "string", "description": "City or area the user asked about, e.g. 'Riyadh', 'Cairo', "
+                  "'المنصورة'. Pass it even if it may not be one of our branches; the system checks it."}}),
 ]
 
 
@@ -285,11 +295,30 @@ class HospitalTools:
             "specializations_detail": [self.h.spec_view(s) for s in specs],
         })
 
-    def list_branches(self, specialization: str | None = None) -> ToolOutcome:
+    def list_branches(self, specialization: str | None = None, city: str | None = None) -> ToolOutcome:
         s, err = self._resolve_spec(specialization)
         if err:
             return err
         branches = self.h.branches_offering(s["id"]) if s else self.h.branches
+        if city and normalize(city) not in _COUNTRY_NAMES:
+            b = self.h.find_branch(city)
+            if b is None:
+                return ToolOutcome(feedback={
+                    "status": "no_branch_in_city", "requested_city": city,
+                    "available_branches": self._branch_names(), "country": "Egypt",
+                    "instruction": "Answer in text: say clearly that we have no branch in that city, "
+                                   "that all our branches are in Egypt, and list them. Then offer to help "
+                                   "with one of them.",
+                })
+            if b not in branches:
+                return ToolOutcome(feedback={
+                    "status": "specialization_not_offered_at_branch", "branch": b["city_en"],
+                    "specialization": s["name_en"],
+                    "branches_offering_it": [x["city_en"] for x in branches],
+                    "instruction": "Tell the user this branch does not offer that specialization and "
+                                   "name the branches that do.",
+                })
+            branches = [b]
         return ToolOutcome(final={
             "type": "action",
             "action": ACTION_LIST_BRANCHES,

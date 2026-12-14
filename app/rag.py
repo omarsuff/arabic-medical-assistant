@@ -57,6 +57,11 @@ _STOPWORDS = {
     "been", "having", "from", "that", "this", "my", "not", "you", "your", "but", "about", "since", "days",
     "في", "من", "علي", "على", "عندي", "عند", "مع", "انا", "هل", "ما", "ماذا", "او", "لي", "بس", "ايه",
     "كده", "جدا", "اوي", "يوم", "ايام", "امبارح", "الصبح", "الصباح", "حاسس", "احس", "اشعر",
+    # Generic words that appear in follow-ups ("what if it gets worse?") and match entries by chance.
+    "how", "long", "will", "last", "get", "gets", "getting", "worse", "better", "take", "taking", "feel",
+    "feeling", "please", "yes", "dangerous", "serious", "hospital", "doctor", "medicine", "need", "does",
+    "did", "when", "why", "which", "who", "there", "they", "them", "very", "some", "any", "much", "more",
+    "واحس", "وحاسس", "زاد", "لو", "طب", "دكتور", "مستشفى", "دواء", "خطير", "امتى", "ازاي", "قد",
 }
 LEXICAL_WEIGHT = 0.35
 # Drop retrieved entries that score far below the best match, so weak, unrelated entries

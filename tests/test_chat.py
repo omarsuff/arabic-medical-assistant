@@ -104,7 +104,7 @@ def test_provider_rejecting_json_schema_falls_back(engine, llm):
     llm.chat.completions.create = create
     llm.queue(text_reply("Rest and hydrate.", "Internal Medicine"))
     out = engine.handle("s6", "I have a fever")
-    assert out["answer"] == "Rest and hydrate."
+    assert out["answer"].startswith("Rest and hydrate.")
     assert "response_format" in calls[0] and "response_format" not in calls[1]
     assert "response_format" not in engine.optional_params  # remembered for later turns
 
@@ -218,3 +218,100 @@ def test_mentioned_helpers(hospital):
     assert hospital.specialization_mentioned("what are your branches?") is None
     assert hospital.branch_mentioned("doctors in Alex")["city_en"] == "Alexandria"
     assert hospital.branch_mentioned("Cairo or Giza") is None  # two branches: don't guess
+
+
+class _ToolRequiredRejected(Exception):
+    status_code = 400
+
+    def __str__(self):
+        return "Error code: 400 - Tool choice is required, but model did not call a tool"
+
+
+def test_rejected_required_tool_falls_back_to_lookup_from_question(engine, llm):
+    original = llm._create
+
+    def create(**kwargs):
+        if kwargs["tool_choice"] == "required":
+            raise _ToolRequiredRejected()
+        return original(**kwargs)
+
+    llm.chat.completions.create = create
+    llm.queue(text_reply("We have branches everywhere..."))
+    out = engine.handle("s20", "أي فروع فيها طب نفسي؟")
+    assert out["type"] == "action" and out["action"] == "list_branches"
+    cities = {b["city"] for b in out["branches"]}
+    assert cities == {"Cairo", "Mansoura"}
+
+
+def test_sources_only_close_to_best_match(engine, llm):
+    from app.chat import SOURCE_MARGIN
+    llm.queue(text_reply("Call 123 now. Would you like to book with Cardiology?", "Cardiology"))
+    out = engine.handle("s21", "I have chest pain spreading to my left arm")
+    assert out["sources"]
+    scores = {e["id"]: s for e, s in engine.kb.search("I have chest pain spreading to my left arm", engine.top_k)}
+    best = max(scores.values())
+    assert all(scores[src["id"]] >= best - SOURCE_MARGIN for src in out["sources"])
+
+
+def test_booking_offer_added_when_model_omits_it(engine, llm):
+    llm.queue(text_reply("اتصل بالإسعاف على 123 فوراً.", "Cardiology"))
+    out = engine.handle("s22", "عندي ألم في الصدر")
+    assert out["answer"].startswith("اتصل بالإسعاف") and out["answer"].endswith("؟")
+    assert "القلب" in out["answer"] or "Cardiology" not in out["answer"]
+
+
+def test_booking_offer_not_duplicated(engine, llm):
+    text = "Rest and fluids. Would you like to book with Internal Medicine?"
+    llm.queue(text_reply(text, "Internal Medicine"))
+    assert engine.handle("s23", "I have a fever")["answer"] == text
+
+
+def test_retrieval_uses_previous_message_only_for_follow_ups(engine, kb, monkeypatch):
+    from app.chat import FOLLOW_UP_MAX_SCORE
+    queries = []
+    entry = kb.entries[0]
+
+    def search(query, k=3):
+        queries.append(query)
+        strong = "chest" in query and "\n" not in query
+        return [(entry, FOLLOW_UP_MAX_SCORE + 0.2 if strong else 0.3)]
+
+    monkeypatch.setattr(kb, "search", search)
+    history = [{"role": "user", "content": "I have a sore throat and a fever"}]
+    engine._retrieve(history, "I have chest pain and can't breathe")
+    assert queries == ["I have chest pain and can't breathe"]  # new symptom: searched alone
+    queries.clear()
+    engine._retrieve(history, "and what if it gets worse?")
+    assert queries == ["and what if it gets worse?", "I have a sore throat and a fever\nand what if it gets worse?"]
+
+
+def test_branch_in_unknown_city_gets_a_text_answer(engine, llm):
+    llm.queue(tool_reply("list_branches", {}),
+              text_reply("We don't have a branch in Riyadh; all our branches are in Egypt: Cairo, Giza..."))
+    out = engine.handle("s25", "Do you have a branch in Riyadh?")
+    assert out["type"] == "answer" and "Riyadh" in out["answer"]
+    tool_msg = next(m for m in llm.requests[1]["messages"] if m["role"] == "tool")
+    assert "no_branch_in_city" in tool_msg["content"]
+
+
+class _ToolNoneRejected(Exception):
+    status_code = 400
+
+    def __str__(self):
+        return "Error code: 400 - Tool choice is none, but model called a tool"
+
+
+def _always_rejected(**kwargs):
+    raise _ToolNoneRejected()
+
+
+def test_provider_rejection_on_lookup_falls_back_to_lookup(engine, llm):
+    llm.chat.completions.create = _always_rejected
+    out = engine.handle("s26", "What branches do you have?")
+    assert out["type"] == "action" and len(out["branches"]) == 5
+
+
+def test_provider_rejection_on_other_message_gives_rephrase_text(engine, llm):
+    llm.chat.completions.create = _always_rejected
+    out = engine.handle("s27", "I have a fever")
+    assert out["type"] == "answer" and "rephrase" in out["answer"]
