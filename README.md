@@ -1,6 +1,10 @@
-# Wafa Health Group: AI Medical Chatbot
+# Arabic Medical Assistant
 
-An Arabic/English medical assistant for a (fictional) hospital group. It:
+An Arabic/English AI medical assistant for a hospital group, demonstrated with a fictional group, **Wafa Health Group**, and generated test data.
+
+> Built as a technical assessment for an AI engineering role.
+
+It:
 
 - takes symptoms in natural language, by text or voice;
 - gives empathetic recommendations grounded in the hospital's own medical knowledge base;
