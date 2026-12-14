@@ -7,6 +7,7 @@ normalized Arabic and English text and returns verified records with IDs.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -111,6 +112,29 @@ class HospitalData:
             scored.append((_best_alias_score(q, names), b))
         score, best = max(scored, key=lambda x: x[0])
         return best if score >= MATCH_THRESHOLD else None
+
+    def _mentioned(self, text: str, records: list[dict], names_of) -> dict | None:
+        """The single record whose name or alias appears as a word in `text` (None if 0 or several)."""
+        t = normalize(text)
+        found = {}
+        for r in records:
+            for name in names_of(r):
+                n = normalize(name)
+                # Optional Arabic article before the word: "النفسي" contains "نفسي".
+                if len(n) >= 3 and re.search(rf"(?<!\w)(ال)?{re.escape(n)}(?!\w)", t):
+                    found[r["id"]] = r
+                    break
+        return next(iter(found.values())) if len(found) == 1 else None
+
+    def specialization_mentioned(self, text: str) -> dict | None:
+        """A specialization named in free text ("which branches have psychiatry?"), if exactly one."""
+        return self._mentioned(text, self.specializations,
+                               lambda s: [s["name_en"], s["name_ar"], *SPECIALIZATION_ALIASES.get(s["id"], [])])
+
+    def branch_mentioned(self, text: str) -> dict | None:
+        """A branch named in free text ("doctors in Mansoura"), if exactly one."""
+        return self._mentioned(text, self.branches,
+                               lambda b: [b["city_en"], b["city_ar"], *BRANCH_ALIASES.get(b["id"], [])])
 
     def find_specialization(self, query: str | None) -> dict | None:
         if not query:

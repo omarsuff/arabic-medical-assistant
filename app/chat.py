@@ -27,7 +27,7 @@ from .hospital import HospitalData
 from .prompts import ANSWER_SCHEMA, build_context_message, build_system_prompt
 from .rag import KnowledgeBase
 from .text_utils import is_arabic
-from .tools import TOOL_SCHEMAS, HospitalTools
+from .tools import ACTION_LIST_BRANCHES, ACTION_LIST_DOCTORS, ACTION_LIST_SPECIALIZATIONS, TOOL_SCHEMAS, HospitalTools
 
 log = logging.getLogger(__name__)
 
@@ -175,6 +175,7 @@ class ChatEngine:
                     args = json.loads(call.function.arguments or "{}")
                 except json.JSONDecodeError:
                     args = {}
+                args = self._fill_missing_args(call.function.name, args, message)
                 outcome = self.tools.execute(call.function.name, args)
                 log.info("tool %s(%s) -> %s", call.function.name, args, "resolved" if outcome.resolved else outcome.feedback.get("status"))
                 assistant_call = {
@@ -232,8 +233,31 @@ class ChatEngine:
                 return str(data["answer"]).strip(), data.get("suggested_specialty")
         return text, None  # model ignored the format: treat it as plain text
 
+    def _fill_missing_args(self, tool: str, args: dict, message: str) -> dict:
+        """Add a branch/specialization the user clearly named but the model left out of a lookup.
+
+        Example: "Which branches have psychiatry?" called as list_branches() with no filter.
+        Only fills empty arguments, and only when exactly one branch/specialty is named.
+        """
+        filled = dict(args)
+        if tool in (ACTION_LIST_BRANCHES, ACTION_LIST_DOCTORS) and not filled.get("specialization"):
+            spec = self.h.specialization_mentioned(message)
+            if spec:
+                filled["specialization"] = spec["name_en"]
+        if tool in (ACTION_LIST_DOCTORS, ACTION_LIST_SPECIALIZATIONS) and not filled.get("branch"):
+            branch = self.h.branch_mentioned(message)
+            if branch:
+                filled["branch"] = branch["city_en"]
+        if filled != args:
+            log.info("Filled missing %s arguments from the user's message: %s", tool, filled)
+        return filled
+
     def _answer_payload(self, answer: str, suggested: str | None, results) -> dict[str, Any]:
         spec = self.h.find_specialization(suggested) if suggested else None
+        # Sources belong to medical answers, which always suggest a specialty. A reply about
+        # bookings or doctors (no suggested specialty) shows none.
+        if not spec:
+            results = []
         return {
             "type": "answer",
             "answer": answer,

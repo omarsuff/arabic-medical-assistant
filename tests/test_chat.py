@@ -185,3 +185,36 @@ def test_empty_reply_is_retried(engine, llm):
     llm.queue(empty, text_reply("Rest and fluids. Shall I book you with Internal Medicine?", "Internal Medicine"))
     out = engine.handle("s14", "I have a fever")
     assert out["answer"].startswith("Rest") and len(llm.requests) == 2
+
+
+def test_missing_specialization_is_filled_from_message(engine, llm):
+    llm.queue(tool_reply("list_branches", {}))  # the model forgot the filter
+    out = engine.handle("s15", "Which branches have psychiatry?")
+    assert out["specialty"] == "Psychiatry"
+    assert {b["city"] for b in out["branches"]} == {"Cairo", "Mansoura"}
+
+
+def test_missing_branch_is_filled_from_arabic_message(engine, llm):
+    llm.queue(tool_reply("list_specializations", {}))
+    out = engine.handle("s16", "ما هي التخصصات في فرع المنصورة؟")
+    assert out["branch"] == "Mansoura"
+
+
+def test_model_arguments_are_not_overridden(engine, llm):
+    llm.queue(tool_reply("list_doctors", {"specialization": "Cardiology", "branch": "Cairo"}))
+    out = engine.handle("s17", "cardiologists in Mansoura or Cairo?")
+    assert out["branch"] == "Cairo"
+
+
+def test_no_sources_on_non_medical_answers(engine, llm):
+    llm.queue(text_reply("Dr. Sarah Hassan is a neurologist. Which doctor would you like?", None))
+    out = engine.handle("s18", "Book with Dr. Sarah Hassan in dermatology")
+    assert out["sources"] == []
+
+
+def test_mentioned_helpers(hospital):
+    assert hospital.specialization_mentioned("Which branches have psychiatry?")["name_en"] == "Psychiatry"
+    assert hospital.specialization_mentioned("الفروع اللي فيها طب نفسي")["name_en"] == "Psychiatry"
+    assert hospital.specialization_mentioned("what are your branches?") is None
+    assert hospital.branch_mentioned("doctors in Alex")["city_en"] == "Alexandria"
+    assert hospital.branch_mentioned("Cairo or Giza") is None  # two branches: don't guess
